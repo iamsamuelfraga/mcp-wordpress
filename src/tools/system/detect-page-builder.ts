@@ -29,25 +29,29 @@ const SIGNATURES: BuilderSignature[] = [
     name: 'Elementor',
     file_patterns: ['elementor/', 'elementor-pro/'],
     name_patterns: ['elementor'],
-    impact: 'Elementor stores content in _elementor_data post meta — post_content is empty or contains shortcodes. The MCP cannot edit Elementor content via posts tools.',
+    impact:
+      'Elementor stores content in _elementor_data post meta — post_content is empty or contains shortcodes. The MCP cannot edit Elementor content via posts tools.',
   },
   {
     name: 'Divi Builder',
     file_patterns: ['divi-builder/', 'divi/'],
     name_patterns: ['divi'],
-    impact: 'Divi stores its layouts in _et_pb_use_builder + shortcodes inside post_content. Editing via wp_posts_update may strip or break the layout.',
+    impact:
+      'Divi stores its layouts in _et_pb_use_builder + shortcodes inside post_content. Editing via wp_posts_update may strip or break the layout.',
   },
   {
     name: 'Beaver Builder',
     file_patterns: ['beaver-builder-lite-version/', 'bb-plugin/'],
     name_patterns: ['beaver builder'],
-    impact: 'Beaver Builder stores layouts in _fl_builder_data post meta. The MCP cannot edit Beaver content via posts tools.',
+    impact:
+      'Beaver Builder stores layouts in _fl_builder_data post meta. The MCP cannot edit Beaver content via posts tools.',
   },
   {
     name: 'WPBakery',
     file_patterns: ['js_composer/', 'wpbakery-page-builder/'],
     name_patterns: ['wpbakery', 'js_composer', 'visual composer'],
-    impact: 'WPBakery (formerly Visual Composer) stores layouts as shortcodes inside post_content. Editing may break complex layouts.',
+    impact:
+      'WPBakery (formerly Visual Composer) stores layouts as shortcodes inside post_content. Editing may break complex layouts.',
   },
 ];
 
@@ -65,12 +69,17 @@ export function detectPageBuilderTool(client: WPClient): ToolDefinition {
       try {
         plugins = await client.request<PluginsResponse>('/mcp/v1/plugins');
       } catch (err) {
-        if (err instanceof WPError && (err.code === 'not_found' || (err.httpStatus === 404))) {
+        if (err instanceof WPError && (err.code === 'not_found' || err.httpStatus === 404)) {
           return {
             bridge_required: true,
             message:
               'The mcp-wordpress-bridge companion plugin is required to enumerate active plugins. Install it from https://github.com/iamsamuelfraga/mcp-wordpress/releases and try again.',
-            builders: SIGNATURES.map((s) => ({ name: s.name, active: false, version: null, impact: s.impact })),
+            builders: SIGNATURES.map((s) => ({
+              name: s.name,
+              active: false,
+              version: null,
+              impact: s.impact,
+            })),
             any_active: false,
             warning: null,
           };

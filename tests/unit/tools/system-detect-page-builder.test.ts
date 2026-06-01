@@ -3,14 +3,14 @@ import { describe, it, expect, vi } from 'vitest';
 import { detectPageBuilderTool } from '../../../src/tools/system/detect-page-builder.js';
 import type { WPClient } from '../../../src/wp-client.js';
 
-function mockClient(infoResult: unknown, infoThrows?: unknown): WPClient {
+function mockClient(infoResult: unknown, infoThrows?: Error): WPClient {
   return {
-    request: vi.fn(async (path: string) => {
+    request: vi.fn((path: string) => {
       if (path === '/mcp/v1/plugins') {
-        if (infoThrows) throw infoThrows;
-        return infoResult;
+        if (infoThrows) return Promise.reject(infoThrows);
+        return Promise.resolve(infoResult);
       }
-      return null;
+      return Promise.resolve(null);
     }),
     logger: { error: vi.fn(), warn: vi.fn() },
     modeGuard: { require: vi.fn() },
@@ -86,7 +86,8 @@ describe('wp_detect_page_builder', () => {
   it('requires read tier', async () => {
     const client = mockClient({ active: [] });
     await detectPageBuilderTool(client).handler({});
-    const modeGuard = (client as unknown as { modeGuard: { require: ReturnType<typeof vi.fn> } }).modeGuard;
+    const modeGuard = (client as unknown as { modeGuard: { require: ReturnType<typeof vi.fn> } })
+      .modeGuard;
     expect(modeGuard.require).toHaveBeenCalledWith('read');
   });
 });

@@ -33,14 +33,18 @@ const sampleSettings = {
   default_comment_status: 'open',
 };
 
-function mockClient(rootResult: unknown, settingsResult: unknown, settingsThrows?: unknown): WPClient {
+function mockClient(
+  rootResult: unknown,
+  settingsResult: unknown,
+  settingsThrows?: Error
+): WPClient {
   return {
-    request: vi.fn(async (path: string) => {
+    request: vi.fn((path: string) => {
       if (path === '/wp/v2/settings') {
-        if (settingsThrows) throw settingsThrows;
-        return settingsResult;
+        if (settingsThrows) return Promise.reject(settingsThrows);
+        return Promise.resolve(settingsResult);
       }
-      return rootResult;
+      return Promise.resolve(rootResult);
     }),
     config: { wp: { url: 'https://example.com' } },
     logger: { error: vi.fn(), warn: vi.fn() },
@@ -95,7 +99,8 @@ describe('wp_get_site_info', () => {
   it('requires read tier', async () => {
     const client = mockClient(sampleRoot, sampleSettings);
     await getSiteInfoTool(client).handler({});
-    const modeGuard = (client as unknown as { modeGuard: { require: ReturnType<typeof vi.fn> } }).modeGuard;
+    const modeGuard = (client as unknown as { modeGuard: { require: ReturnType<typeof vi.fn> } })
+      .modeGuard;
     expect(modeGuard.require).toHaveBeenCalledWith('read');
   });
 });
