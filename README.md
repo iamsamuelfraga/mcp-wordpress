@@ -9,7 +9,7 @@ A [Model Context Protocol](https://modelcontextprotocol.io) server that gives Cl
 
 **Status:** v0.1 — early development. Read-only foundation working. Write tools, SEO tools, and the companion plugin land in subsequent releases.
 
-## v0.5 — what works today
+## v0.7 — what works today
 
 ### System
 - `wp_health_check` — verify connectivity, detect REST namespaces, detect MCP Bridge and SEO plugins
@@ -46,6 +46,11 @@ A [Model Context Protocol](https://modelcontextprotocol.io) server that gives Cl
 
 ### Search
 - `wp_search_posts` — full-text search via `/wp/v2/search` across posts, pages, CPTs, and terms
+
+### SEO meta
+- `wp_seo_detect_provider` — detect active provider (bridge / yoast / rankmath / null) and its capabilities
+- `wp_seo_get_meta` — read SEO meta for a post via the active provider
+- `wp_seo_set_meta` — write SEO meta (title, description, OG, Twitter, canonical, robots, JSON-LD, focus_keyword) via the active provider
 
 ## Architecture
 
