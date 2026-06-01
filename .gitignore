@@ -7,3 +7,4 @@ coverage/
 .DS_Store
 audit.log
 .vitest-cache/
+mcp-wordpress-bridge-*.zip
