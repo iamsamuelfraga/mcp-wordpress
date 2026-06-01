@@ -9,7 +9,7 @@ A [Model Context Protocol](https://modelcontextprotocol.io) server that gives Cl
 
 **Status:** v0.1 — early development. Read-only foundation working. Write tools, SEO tools, and the companion plugin land in subsequent releases.
 
-## v0.7 — what works today
+## v0.8 — what works today
 
 ### System
 - `wp_health_check` — verify connectivity, detect REST namespaces, detect MCP Bridge and SEO plugins
@@ -51,6 +51,12 @@ A [Model Context Protocol](https://modelcontextprotocol.io) server that gives Cl
 - `wp_seo_detect_provider` — detect active provider (bridge / yoast / rankmath / null) and its capabilities
 - `wp_seo_get_meta` — read SEO meta for a post via the active provider
 - `wp_seo_set_meta` — write SEO meta (title, description, OG, Twitter, canonical, robots, JSON-LD, focus_keyword) via the active provider
+
+### Bulk operations (MODE=full)
+- `wp_bulk_find_replace` — find/replace literal substring across post content. Dry-run by default; apply with confirm token.
+- `wp_bulk_update_seo` — apply same SEO meta to many posts via active provider. Dry-run by default; apply with confirm token.
+
+Both bulk tools require `MODE=full` (set `MODE=full` env var). The dry-run response includes the exact `confirm_token` you need to pass to actually apply the change.
 
 ## Architecture
 
