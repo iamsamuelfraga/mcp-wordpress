@@ -34,14 +34,17 @@ function mockClient(): {
   client: WPClient;
   request: ReturnType<typeof vi.fn>;
 } {
-  const request = vi.fn(async (path: string, opts?: { method?: string; body?: { content?: string } }) => {
+  const request = vi.fn((path: string, opts?: { method?: string; body?: { content?: string } }) => {
     if (path.includes('/wp/v2/posts/') && opts?.method === 'POST') {
       const idMatch = path.match(/\/posts\/(\d+)$/);
       const id = idMatch ? Number(idMatch[1]) : 0;
       const post = samplePosts.find((p) => p.id === id);
-      return { ...post, content: { rendered: opts.body?.content ?? '', raw: opts.body?.content ?? '', protected: false } };
+      return Promise.resolve({
+        ...post,
+        content: { rendered: opts.body?.content ?? '', raw: opts.body?.content ?? '', protected: false },
+      });
     }
-    return samplePosts;
+    return Promise.resolve(samplePosts);
   });
   const client = {
     request,

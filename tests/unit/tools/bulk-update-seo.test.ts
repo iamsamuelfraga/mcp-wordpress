@@ -15,7 +15,7 @@ function mockClient(): {
   request: ReturnType<typeof vi.fn>;
 } {
   const setMeta = vi.fn().mockResolvedValue({ description: 'D' });
-  const request = vi.fn(async () => samplePosts);
+  const request = vi.fn(() => Promise.resolve(samplePosts));
   const client = {
     request,
     logger: { error: vi.fn() },

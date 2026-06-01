@@ -61,7 +61,7 @@ export function bulkUpdateSeoTool(client: WPClient): ToolDefinition {
       client.modeGuard.require('bulk');
 
       // Compute confirm token from filter (provider-agnostic so the token is stable).
-      const expectedToken = confirmTokenForBulkSeo(input.filter as Record<string, unknown>);
+      const expectedToken = confirmTokenForBulkSeo(input.filter);
 
       if (!input.dry_run) {
         if (input.confirm !== expectedToken) {

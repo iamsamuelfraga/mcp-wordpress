@@ -7,7 +7,7 @@ function sha256Short(input: string): string {
 function canonicalJSON(obj: unknown): string {
   if (obj === null || typeof obj !== 'object') return JSON.stringify(obj);
   if (Array.isArray(obj)) return '[' + obj.map(canonicalJSON).join(',') + ']';
-  const keys = Object.keys(obj as Record<string, unknown>).sort();
+  const keys = Object.keys(obj).sort();
   return (
     '{' +
     keys
