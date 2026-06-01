@@ -9,7 +9,7 @@ A [Model Context Protocol](https://modelcontextprotocol.io) server that gives Cl
 
 **Status:** v0.1 — early development. Read-only foundation working. Write tools, SEO tools, and the companion plugin land in subsequent releases.
 
-## v0.2 — what works today
+## v0.3 — what works today
 
 ### System
 - `wp_health_check` — verify connectivity, detect REST namespaces, detect MCP Bridge and SEO plugins
@@ -23,6 +23,13 @@ A [Model Context Protocol](https://modelcontextprotocol.io) server that gives Cl
 - `wp_posts_schedule` — schedule for future publication (date must be in the future)
 - `wp_posts_delete` — to trash by default; force+confirm for hard delete (MODE=full)
 - `wp_posts_get_revisions` — list revisions/autosaves of a post
+
+### Pages (full CRUD)
+- `wp_pages_list` — list with filters (parent for hierarchy, status, search, author, ordering)
+- `wp_pages_get` — fetch a single page by id with full content
+- `wp_pages_create` — create with hierarchy (parent) and ordering (menu_order)
+- `wp_pages_update` — partial update including re-parenting
+- `wp_pages_delete` — to trash by default; force+confirm for hard delete
 
 ## Architecture
 
