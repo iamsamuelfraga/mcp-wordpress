@@ -4,8 +4,8 @@ import type { WPClient } from '../../../src/wp-client.js';
 
 function mockClient(getResult: unknown = { post_id: 1, meta: {} }, postResult: unknown = { post_id: 1, meta: {} }): WPClient {
   return {
-    request: vi.fn(async (_path: string, opts?: { method?: string }) =>
-      opts?.method === 'POST' ? postResult : getResult
+    request: vi.fn((_path: string, opts?: { method?: string }) =>
+      Promise.resolve(opts?.method === 'POST' ? postResult : getResult)
     ),
     logger: { error: vi.fn() },
   } as unknown as WPClient;

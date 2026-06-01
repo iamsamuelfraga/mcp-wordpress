@@ -6,6 +6,7 @@ import { getPagesTools } from './pages/index.js';
 import { getMediaTools } from './media/index.js';
 import { getTaxonomiesTools } from './taxonomies/index.js';
 import { getSearchTools } from './search/index.js';
+import { getSeoTools } from './seo/index.js';
 
 export function getAllTools(client: WPClient): ToolDefinition[] {
   const allowed = client.config.toolsets;
@@ -17,6 +18,7 @@ export function getAllTools(client: WPClient): ToolDefinition[] {
   if (allowed.has('media')) tools.push(...getMediaTools(client));
   if (allowed.has('taxonomies')) tools.push(...getTaxonomiesTools(client));
   if (allowed.has('search')) tools.push(...getSearchTools(client));
+  if (allowed.has('seo')) tools.push(...getSeoTools(client));
 
   return tools;
 }

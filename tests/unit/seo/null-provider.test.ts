@@ -5,12 +5,12 @@ import type { WPClient } from '../../../src/wp-client.js';
 function mockClient(stored: Record<string, unknown> = {}): WPClient {
   const meta = { ...stored };
   return {
-    request: vi.fn(async (path: string, opts?: { method?: string; body?: { meta?: Record<string, unknown> } }) => {
+    request: vi.fn((_path: string, opts?: { method?: string; body?: { meta?: Record<string, unknown> } }) => {
       if (opts?.method === 'POST') {
         Object.assign(meta, opts.body?.meta ?? {});
-        return { id: 1, meta };
+        return Promise.resolve({ id: 1, meta });
       }
-      return { id: 1, meta };
+      return Promise.resolve({ id: 1, meta });
     }),
     logger: { warn: vi.fn(), error: vi.fn() },
   } as unknown as WPClient;
@@ -35,18 +35,14 @@ describe('NullProvider', () => {
     const p = new NullProvider(client);
     await p.setMeta(42, { description: 'A description', og_title: 'OG' });
     const req = (client as unknown as { request: ReturnType<typeof vi.fn> }).request;
-    expect(req).toHaveBeenCalledWith(
-      '/wp/v2/posts/42',
-      expect.objectContaining({
-        method: 'POST',
-        body: expect.objectContaining({
-          meta: expect.objectContaining({
-            _mcp_seo_description: 'A description',
-            _mcp_seo_og_title: 'OG',
-          }),
-        }),
-      })
+    const postCall = req.mock.calls.find(
+      (c: unknown[]) => (c[1] as { method?: string } | undefined)?.method === 'POST'
     );
+    expect(postCall).toBeDefined();
+    expect(postCall?.[0]).toBe('/wp/v2/posts/42');
+    const body = (postCall?.[1] as { body: { meta: Record<string, unknown> } }).body;
+    expect(body.meta._mcp_seo_description).toBe('A description');
+    expect(body.meta._mcp_seo_og_title).toBe('OG');
   });
 
   it('getMeta reads _mcp_seo_* keys back into the SEOMeta shape', async () => {

@@ -40,7 +40,7 @@ export class RankMathProvider implements SEOProvider {
     const post = await this.client.request<PostMetaResponse>(`/wp/v2/posts/${postId}`, {
       query: { context: 'edit' },
     });
-    const meta = (post.meta ?? {}) as Record<string, unknown>;
+    const meta = post.meta ?? {};
     const result: SEOMeta = {};
     for (const [field, rmKey] of Object.entries(RM_META_KEYS)) {
       if (!rmKey) continue;
