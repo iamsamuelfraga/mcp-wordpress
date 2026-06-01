@@ -136,7 +136,11 @@ export function bulkUpdateSeoTool(client: WPClient): ToolDefinition {
         ts: new Date().toISOString(),
         tool: 'wp_bulk_update_seo',
         mode: client.config.mode,
-        params: { filter: input.filter, meta_fields: Object.keys(input.meta), affected: candidates.length },
+        params: {
+          filter: input.filter,
+          meta_fields: Object.keys(input.meta),
+          affected: candidates.length,
+        },
         result: { ok: true, data: { applied, failed } },
         duration_ms: Date.now() - startedAt,
         request_id: requestId,

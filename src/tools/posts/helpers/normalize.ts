@@ -39,7 +39,10 @@ export interface NormalizedPost {
   format: string;
 }
 
-export function normalizePost(post: WPPost, opts: { includeContent?: boolean } = {}): NormalizedPost {
+export function normalizePost(
+  post: WPPost,
+  opts: { includeContent?: boolean } = {}
+): NormalizedPost {
   return {
     id: post.id,
     date: post.date,

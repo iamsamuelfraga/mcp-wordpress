@@ -6,12 +6,19 @@ import { normalizePage, type WPPage } from './helpers/normalize.js';
 const inputSchema = z
   .object({
     status: z.enum(['publish', 'future', 'draft', 'pending', 'private', 'any']).default('publish'),
-    per_page: z.number().int().min(1).default(10).transform((v) => Math.min(v, 100)),
+    per_page: z
+      .number()
+      .int()
+      .min(1)
+      .default(10)
+      .transform((v) => Math.min(v, 100)),
     page: z.number().int().min(1).default(1),
     search: z.string().optional(),
     parent: z.number().int().nonnegative().optional(),
     author: z.number().int().positive().optional(),
-    orderby: z.enum(['menu_order', 'date', 'modified', 'title', 'id', 'relevance']).default('menu_order'),
+    orderby: z
+      .enum(['menu_order', 'date', 'modified', 'title', 'id', 'relevance'])
+      .default('menu_order'),
     order: z.enum(['asc', 'desc']).default('asc'),
   })
   .strict();

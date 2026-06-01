@@ -21,7 +21,10 @@ export interface WPMedia {
     height?: number;
     file?: string;
     filesize?: number;
-    sizes?: Record<string, { source_url: string; width: number; height: number; mime_type: string }>;
+    sizes?: Record<
+      string,
+      { source_url: string; width: number; height: number; mime_type: string }
+    >;
   };
   post?: number | null;
 }

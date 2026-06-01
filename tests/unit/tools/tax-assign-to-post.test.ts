@@ -69,7 +69,8 @@ describe('wp_taxonomies_assign_to_post', () => {
   it('requires write-safe', async () => {
     const client = mockClient(updated);
     await assignToPostTool(client).handler({ post_id: 200, category_ids: [1] });
-    const modeGuard = (client as unknown as { modeGuard: { require: ReturnType<typeof vi.fn> } }).modeGuard;
+    const modeGuard = (client as unknown as { modeGuard: { require: ReturnType<typeof vi.fn> } })
+      .modeGuard;
     expect(modeGuard.require).toHaveBeenCalledWith('write-safe');
   });
 

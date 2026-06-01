@@ -39,14 +39,20 @@ describe('wp_posts_delete', () => {
   it('requires delete-trash tier by default', async () => {
     const client = mockClient();
     await postsDeleteTool(client).handler({ id: 99 });
-    const modeGuard = (client as unknown as { modeGuard: { require: ReturnType<typeof vi.fn> } }).modeGuard;
+    const modeGuard = (client as unknown as { modeGuard: { require: ReturnType<typeof vi.fn> } })
+      .modeGuard;
     expect(modeGuard.require).toHaveBeenCalledWith('delete-trash');
   });
 
   it('force=true requires hard-delete tier and confirm token', async () => {
     const client = mockClient();
-    await postsDeleteTool(client).handler({ id: 99, force: true, confirm: 'DELETE_PERMANENTLY_99' });
-    const modeGuard = (client as unknown as { modeGuard: { require: ReturnType<typeof vi.fn> } }).modeGuard;
+    await postsDeleteTool(client).handler({
+      id: 99,
+      force: true,
+      confirm: 'DELETE_PERMANENTLY_99',
+    });
+    const modeGuard = (client as unknown as { modeGuard: { require: ReturnType<typeof vi.fn> } })
+      .modeGuard;
     expect(modeGuard.require).toHaveBeenCalledWith('hard-delete');
     const req = (client as unknown as { request: ReturnType<typeof vi.fn> }).request;
     const call = req.mock.calls[0] as unknown as RequestCall;

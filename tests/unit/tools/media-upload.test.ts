@@ -126,7 +126,8 @@ describe('wp_media_upload', () => {
       filename: 'x.bin',
       mime_type: 'application/octet-stream',
     });
-    const modeGuard = (client as unknown as { modeGuard: { require: ReturnType<typeof vi.fn> } }).modeGuard;
+    const modeGuard = (client as unknown as { modeGuard: { require: ReturnType<typeof vi.fn> } })
+      .modeGuard;
     expect(modeGuard.require).toHaveBeenCalledWith('write-safe');
   });
 

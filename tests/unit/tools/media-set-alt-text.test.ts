@@ -66,7 +66,8 @@ describe('wp_media_set_alt_text', () => {
   it('requires write-safe', async () => {
     const client = mockClient(updated);
     await mediaSetAltTextTool(client).handler({ id: 50, alt_text: 'X' });
-    const modeGuard = (client as unknown as { modeGuard: { require: ReturnType<typeof vi.fn> } }).modeGuard;
+    const modeGuard = (client as unknown as { modeGuard: { require: ReturnType<typeof vi.fn> } })
+      .modeGuard;
     expect(modeGuard.require).toHaveBeenCalledWith('write-safe');
   });
 

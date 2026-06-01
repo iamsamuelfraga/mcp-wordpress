@@ -7,7 +7,11 @@ const samplePosts = [
   {
     id: 1,
     title: { rendered: 'A' },
-    content: { rendered: '<p>Hello old text here</p>', raw: '<p>Hello old text here</p>', protected: false },
+    content: {
+      rendered: '<p>Hello old text here</p>',
+      raw: '<p>Hello old text here</p>',
+      protected: false,
+    },
     status: 'publish',
     slug: 'a',
     link: 'https://example.com/a',
@@ -23,7 +27,11 @@ const samplePosts = [
   {
     id: 3,
     title: { rendered: 'C' },
-    content: { rendered: '<p>old text x2 old text</p>', raw: '<p>old text x2 old text</p>', protected: false },
+    content: {
+      rendered: '<p>old text x2 old text</p>',
+      raw: '<p>old text x2 old text</p>',
+      protected: false,
+    },
     status: 'publish',
     slug: 'c',
     link: 'https://example.com/c',
@@ -41,7 +49,11 @@ function mockClient(): {
       const post = samplePosts.find((p) => p.id === id);
       return Promise.resolve({
         ...post,
-        content: { rendered: opts.body?.content ?? '', raw: opts.body?.content ?? '', protected: false },
+        content: {
+          rendered: opts.body?.content ?? '',
+          raw: opts.body?.content ?? '',
+          protected: false,
+        },
       });
     }
     return Promise.resolve(samplePosts);
@@ -82,7 +94,9 @@ describe('wp_bulk_find_replace', () => {
       0: string;
       1?: { method?: string; body?: { content?: string } };
     }
-    const writes = (request.mock.calls as unknown as RequestCall[]).filter((c) => c[1]?.method === 'POST');
+    const writes = (request.mock.calls as unknown as RequestCall[]).filter(
+      (c) => c[1]?.method === 'POST'
+    );
     expect(writes).toHaveLength(0);
   });
 
@@ -104,7 +118,9 @@ describe('wp_bulk_find_replace', () => {
       0: string;
       1: { method?: string; body: { content: string } };
     }
-    const writes = (request.mock.calls as unknown as RequestCall[]).filter((c) => c[1]?.method === 'POST');
+    const writes = (request.mock.calls as unknown as RequestCall[]).filter(
+      (c) => c[1]?.method === 'POST'
+    );
     expect(writes).toHaveLength(2);
     expect(writes[0][1].body.content).toContain('new text');
     expect(writes[0][1].body.content).not.toContain('old text');
@@ -125,7 +141,8 @@ describe('wp_bulk_find_replace', () => {
   it('requires bulk tier (MODE=full)', async () => {
     const { client } = mockClient();
     await bulkFindReplaceTool(client).handler({ find: 'x', replace: 'y' });
-    const modeGuard = (client as unknown as { modeGuard: { require: ReturnType<typeof vi.fn> } }).modeGuard;
+    const modeGuard = (client as unknown as { modeGuard: { require: ReturnType<typeof vi.fn> } })
+      .modeGuard;
     expect(modeGuard.require).toHaveBeenCalledWith('bulk');
   });
 

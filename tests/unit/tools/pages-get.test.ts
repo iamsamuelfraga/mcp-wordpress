@@ -21,9 +21,7 @@ const samplePage = {
 
 function mockClient(result: unknown, throws?: unknown): WPClient {
   return {
-    request: throws
-      ? vi.fn().mockRejectedValue(throws)
-      : vi.fn().mockResolvedValue(result),
+    request: throws ? vi.fn().mockRejectedValue(throws) : vi.fn().mockResolvedValue(result),
     logger: { error: vi.fn() },
     modeGuard: { require: vi.fn() },
   } as unknown as WPClient;

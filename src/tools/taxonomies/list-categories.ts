@@ -8,7 +8,12 @@ const inputSchema = z
     search: z.string().optional(),
     parent: z.number().int().nonnegative().optional(),
     hide_empty: z.boolean().optional(),
-    per_page: z.number().int().min(1).default(20).transform((v) => Math.min(v, 100)),
+    per_page: z
+      .number()
+      .int()
+      .min(1)
+      .default(20)
+      .transform((v) => Math.min(v, 100)),
     page: z.number().int().min(1).default(1),
     orderby: z.enum(['name', 'slug', 'count', 'id', 'include']).default('name'),
     order: z.enum(['asc', 'desc']).default('asc'),

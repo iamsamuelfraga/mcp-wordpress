@@ -12,7 +12,9 @@ describe('integration: health + posts list against real WP', () => {
     const required = ['WP_URL', 'WP_USER', 'WP_APP_PASSWORD'];
     for (const k of required) {
       if (!process.env[k]) {
-        throw new Error(`Set ${k} before running integration tests. See tests/integration/wp-seed.sh.`);
+        throw new Error(
+          `Set ${k} before running integration tests. See tests/integration/wp-seed.sh.`
+        );
       }
     }
     const cfg = loadConfig();

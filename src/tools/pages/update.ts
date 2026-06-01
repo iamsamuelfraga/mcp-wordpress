@@ -20,10 +20,9 @@ const inputSchema = z
     meta: z.record(z.unknown()).optional(),
   })
   .strict()
-  .refine(
-    (v) => Object.keys(v).filter((k) => k !== 'id').length > 0,
-    { message: 'at least one updatable field is required besides id' }
-  );
+  .refine((v) => Object.keys(v).filter((k) => k !== 'id').length > 0, {
+    message: 'at least one updatable field is required besides id',
+  });
 
 export function pagesUpdateTool(client: WPClient): ToolDefinition {
   return defineTool(client, {

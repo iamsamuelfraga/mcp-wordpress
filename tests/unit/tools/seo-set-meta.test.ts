@@ -40,7 +40,8 @@ describe('wp_seo_set_meta', () => {
   it('requires write-safe', async () => {
     const { client } = mockClient();
     await seoSetMetaTool(client).handler({ post_id: 42, meta: { description: 'X' } });
-    const modeGuard = (client as unknown as { modeGuard: { require: ReturnType<typeof vi.fn> } }).modeGuard;
+    const modeGuard = (client as unknown as { modeGuard: { require: ReturnType<typeof vi.fn> } })
+      .modeGuard;
     expect(modeGuard.require).toHaveBeenCalledWith('write-safe');
   });
 

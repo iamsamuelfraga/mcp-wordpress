@@ -36,7 +36,10 @@ export interface NormalizedPage {
   template: string;
 }
 
-export function normalizePage(page: WPPage, opts: { includeContent?: boolean } = {}): NormalizedPage {
+export function normalizePage(
+  page: WPPage,
+  opts: { includeContent?: boolean } = {}
+): NormalizedPage {
   return {
     id: page.id,
     date: page.date,

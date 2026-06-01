@@ -5,13 +5,15 @@ import type { WPClient } from '../../../src/wp-client.js';
 function mockClient(stored: Record<string, unknown> = {}): WPClient {
   const meta = { ...stored };
   return {
-    request: vi.fn((_path: string, opts?: { method?: string; body?: { meta?: Record<string, unknown> } }) => {
-      if (opts?.method === 'POST') {
-        Object.assign(meta, opts.body?.meta ?? {});
+    request: vi.fn(
+      (_path: string, opts?: { method?: string; body?: { meta?: Record<string, unknown> } }) => {
+        if (opts?.method === 'POST') {
+          Object.assign(meta, opts.body?.meta ?? {});
+          return Promise.resolve({ id: 1, meta });
+        }
         return Promise.resolve({ id: 1, meta });
       }
-      return Promise.resolve({ id: 1, meta });
-    }),
+    ),
     logger: { warn: vi.fn(), error: vi.fn() },
   } as unknown as WPClient;
 }

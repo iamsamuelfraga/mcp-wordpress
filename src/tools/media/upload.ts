@@ -38,15 +38,15 @@ async function fetchUrl(
     throw new WPError('network', `Failed to fetch source URL: ${(err as Error).message}`);
   }
   if (!response.ok) {
-    throw new WPError(
-      'wp_rest_error',
-      `Source URL returned HTTP ${response.status}`,
-      { url, status: response.status }
-    );
+    throw new WPError('wp_rest_error', `Source URL returned HTTP ${response.status}`, {
+      url,
+      status: response.status,
+    });
   }
   const buffer = await response.arrayBuffer();
   const bytes = new Uint8Array(buffer);
-  const mimeType = response.headers.get('content-type')?.split(';')[0]?.trim() ?? 'application/octet-stream';
+  const mimeType =
+    response.headers.get('content-type')?.split(';')[0]?.trim() ?? 'application/octet-stream';
   const pathname = (() => {
     try {
       return new URL(url).pathname;

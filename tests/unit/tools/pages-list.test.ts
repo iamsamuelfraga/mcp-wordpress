@@ -39,7 +39,9 @@ describe('wp_pages_list', () => {
     const result = await pagesListTool(client).handler({});
     expect(result.ok).toBe(true);
     if (result.ok) {
-      const data = result.data as { pages: Array<{ id: number; title: string; parent_id: number | null }> };
+      const data = result.data as {
+        pages: Array<{ id: number; title: string; parent_id: number | null }>;
+      };
       expect(data.pages).toHaveLength(1);
       expect(data.pages[0]).toMatchObject({ id: 5, title: 'About', parent_id: null });
     }

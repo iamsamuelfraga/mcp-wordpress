@@ -51,7 +51,10 @@ describe('wp_posts_schedule', () => {
 
   it('rejects date in the past', async () => {
     const client = mockClient(scheduledSample);
-    const result = await postsScheduleTool(client).handler({ id: 80, date: '2020-01-01T00:00:00Z' });
+    const result = await postsScheduleTool(client).handler({
+      id: 80,
+      date: '2020-01-01T00:00:00Z',
+    });
     expect(result.ok).toBe(false);
     if (!result.ok) expect(result.error.code).toBe('validation');
   });
@@ -59,7 +62,8 @@ describe('wp_posts_schedule', () => {
   it('requires publish tier', async () => {
     const client = mockClient(scheduledSample);
     await postsScheduleTool(client).handler({ id: 80, date: '2030-01-01T00:00:00Z' });
-    const modeGuard = (client as unknown as { modeGuard: { require: ReturnType<typeof vi.fn> } }).modeGuard;
+    const modeGuard = (client as unknown as { modeGuard: { require: ReturnType<typeof vi.fn> } })
+      .modeGuard;
     expect(modeGuard.require).toHaveBeenCalledWith('publish');
   });
 });

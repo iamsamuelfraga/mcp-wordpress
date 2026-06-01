@@ -7,7 +7,12 @@ const inputSchema = z
     query: z.string().min(1, 'query cannot be empty'),
     type: z.enum(['post', 'term', 'post-format']).optional(),
     subtype: z.string().optional(),
-    per_page: z.number().int().min(1).default(10).transform((v) => Math.min(v, 100)),
+    per_page: z
+      .number()
+      .int()
+      .min(1)
+      .default(10)
+      .transform((v) => Math.min(v, 100)),
     page: z.number().int().min(1).default(1),
   })
   .strict();

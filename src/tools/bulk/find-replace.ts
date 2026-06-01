@@ -63,7 +63,12 @@ export function bulkFindReplaceTool(client: WPClient): ToolDefinition {
       }
 
       // Fetch candidates. We fetch all matching pages until exhausted (capped at 1000 to avoid runaways).
-      const candidates: Array<{ post: WPPostRaw; replacements: number; before: string; after: string }> = [];
+      const candidates: Array<{
+        post: WPPostRaw;
+        replacements: number;
+        before: string;
+        after: string;
+      }> = [];
       const MAX_PAGES = 20;
       for (let page = 1; page <= MAX_PAGES; page += 1) {
         const batch = await client.request<WPPostRaw[]>('/wp/v2/posts', {
@@ -132,7 +137,11 @@ export function bulkFindReplaceTool(client: WPClient): ToolDefinition {
         ts: new Date().toISOString(),
         tool: 'wp_bulk_find_replace',
         mode: client.config.mode,
-        params: { find_length: input.find.length, status: input.status, affected: candidates.length },
+        params: {
+          find_length: input.find.length,
+          status: input.status,
+          affected: candidates.length,
+        },
         result: { ok: true, data: { applied, failed } },
         duration_ms: Date.now() - startedAt,
         request_id: requestId,

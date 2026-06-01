@@ -53,7 +53,11 @@ export function seoSetMetaTool(client: WPClient): ToolDefinition {
         ts: new Date().toISOString(),
         tool: 'wp_seo_set_meta',
         mode: client.config.mode,
-        params: { post_id: input.post_id, fields: Object.keys(input.meta), provider: provider.name },
+        params: {
+          post_id: input.post_id,
+          fields: Object.keys(input.meta),
+          provider: provider.name,
+        },
         result: { ok: true, data: { post_id: input.post_id } },
         duration_ms: Date.now() - startedAt,
         request_id: requestId,

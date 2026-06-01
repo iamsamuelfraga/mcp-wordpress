@@ -17,7 +17,18 @@ const inputSchema = z
     tags: z.array(z.number().int().positive()).optional(),
     sticky: z.boolean().optional(),
     format: z
-      .enum(['standard', 'aside', 'chat', 'gallery', 'link', 'image', 'quote', 'status', 'video', 'audio'])
+      .enum([
+        'standard',
+        'aside',
+        'chat',
+        'gallery',
+        'link',
+        'image',
+        'quote',
+        'status',
+        'video',
+        'audio',
+      ])
       .optional(),
     meta: z.record(z.unknown()).optional(),
   })

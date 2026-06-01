@@ -54,7 +54,8 @@ describe('wp_taxonomies_create_category', () => {
   it('requires write-safe', async () => {
     const client = mockClient(created);
     await createCategoryTool(client).handler({ name: 'X' });
-    const modeGuard = (client as unknown as { modeGuard: { require: ReturnType<typeof vi.fn> } }).modeGuard;
+    const modeGuard = (client as unknown as { modeGuard: { require: ReturnType<typeof vi.fn> } })
+      .modeGuard;
     expect(modeGuard.require).toHaveBeenCalledWith('write-safe');
   });
 

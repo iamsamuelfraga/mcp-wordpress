@@ -32,7 +32,9 @@ describe('wp_taxonomies_list_categories', () => {
     const result = await listCategoriesTool(client).handler({});
     expect(result.ok).toBe(true);
     if (result.ok) {
-      const data = result.data as { categories: Array<{ id: number; name: string; post_count: number }> };
+      const data = result.data as {
+        categories: Array<{ id: number; name: string; post_count: number }>;
+      };
       expect(data.categories).toHaveLength(1);
       expect(data.categories[0]).toMatchObject({ id: 5, name: 'Technology', post_count: 12 });
     }

@@ -31,9 +31,16 @@ describe('wp_taxonomies_list_tags', () => {
     const result = await listTagsTool(client).handler({});
     expect(result.ok).toBe(true);
     if (result.ok) {
-      const data = result.data as { tags: Array<{ id: number; name: string; post_count: number; parent_id: number | null }> };
+      const data = result.data as {
+        tags: Array<{ id: number; name: string; post_count: number; parent_id: number | null }>;
+      };
       expect(data.tags).toHaveLength(1);
-      expect(data.tags[0]).toMatchObject({ id: 11, name: 'WordPress', post_count: 4, parent_id: null });
+      expect(data.tags[0]).toMatchObject({
+        id: 11,
+        name: 'WordPress',
+        post_count: 4,
+        parent_id: null,
+      });
     }
   });
 

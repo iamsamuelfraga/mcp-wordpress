@@ -52,7 +52,8 @@ describe('wp_posts_get_revisions', () => {
   it('requires read tier only', async () => {
     const client = mockClient(revisionsSample);
     await postsRevisionsTool(client).handler({ post_id: 100 });
-    const modeGuard = (client as unknown as { modeGuard: { require: ReturnType<typeof vi.fn> } }).modeGuard;
+    const modeGuard = (client as unknown as { modeGuard: { require: ReturnType<typeof vi.fn> } })
+      .modeGuard;
     expect(modeGuard.require).toHaveBeenCalledWith('read');
   });
 });

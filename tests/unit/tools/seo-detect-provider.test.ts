@@ -47,7 +47,8 @@ describe('wp_seo_detect_provider', () => {
   it('requires read tier only', async () => {
     const client = mockClient('bridge');
     await seoDetectProviderTool(client).handler({});
-    const modeGuard = (client as unknown as { modeGuard: { require: ReturnType<typeof vi.fn> } }).modeGuard;
+    const modeGuard = (client as unknown as { modeGuard: { require: ReturnType<typeof vi.fn> } })
+      .modeGuard;
     expect(modeGuard.require).toHaveBeenCalledWith('read');
   });
 });

@@ -56,7 +56,8 @@ describe('wp_posts_publish', () => {
   it('requires publish tier', async () => {
     const client = mockClient(publishedSample);
     await postsPublishTool(client).handler({ id: 75 });
-    const modeGuard = (client as unknown as { modeGuard: { require: ReturnType<typeof vi.fn> } }).modeGuard;
+    const modeGuard = (client as unknown as { modeGuard: { require: ReturnType<typeof vi.fn> } })
+      .modeGuard;
     expect(modeGuard.require).toHaveBeenCalledWith('publish');
   });
 

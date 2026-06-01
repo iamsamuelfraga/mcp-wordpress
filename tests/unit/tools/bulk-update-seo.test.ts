@@ -95,7 +95,8 @@ describe('wp_bulk_update_seo', () => {
       filter: { status: 'publish' },
       meta: { description: 'D' },
     });
-    const modeGuard = (client as unknown as { modeGuard: { require: ReturnType<typeof vi.fn> } }).modeGuard;
+    const modeGuard = (client as unknown as { modeGuard: { require: ReturnType<typeof vi.fn> } })
+      .modeGuard;
     expect(modeGuard.require).toHaveBeenCalledWith('bulk');
   });
 

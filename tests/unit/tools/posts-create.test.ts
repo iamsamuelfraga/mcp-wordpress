@@ -62,14 +62,16 @@ describe('wp_posts_create', () => {
   it('requires write-safe mode', async () => {
     const client = mockClient(createdSample);
     await postsCreateTool(client).handler({ title: 'X', content: 'Y' });
-    const modeGuard = (client as unknown as { modeGuard: { require: ReturnType<typeof vi.fn> } }).modeGuard;
+    const modeGuard = (client as unknown as { modeGuard: { require: ReturnType<typeof vi.fn> } })
+      .modeGuard;
     expect(modeGuard.require).toHaveBeenCalledWith('write-safe');
   });
 
   it('requires publish tier when status=publish', async () => {
     const client = mockClient(createdSample);
     await postsCreateTool(client).handler({ title: 'X', content: 'Y', status: 'publish' });
-    const modeGuard = (client as unknown as { modeGuard: { require: ReturnType<typeof vi.fn> } }).modeGuard;
+    const modeGuard = (client as unknown as { modeGuard: { require: ReturnType<typeof vi.fn> } })
+      .modeGuard;
     const calls = modeGuard.require.mock.calls.map((c) => c[0] as string);
     expect(calls).toContain('write-safe');
     expect(calls).toContain('publish');

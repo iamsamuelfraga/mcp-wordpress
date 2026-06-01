@@ -1,5 +1,8 @@
 import { describe, it, expect } from 'vitest';
-import { confirmTokenForFindReplace, confirmTokenForBulkSeo } from '../../../src/tools/bulk/helpers/confirm-token.js';
+import {
+  confirmTokenForFindReplace,
+  confirmTokenForBulkSeo,
+} from '../../../src/tools/bulk/helpers/confirm-token.js';
 
 describe('confirmTokenForFindReplace', () => {
   it('produces a deterministic token from the find string', () => {
@@ -23,6 +26,8 @@ describe('confirmTokenForBulkSeo', () => {
   });
 
   it('different filters produce different tokens', () => {
-    expect(confirmTokenForBulkSeo({ category: 1 })).not.toBe(confirmTokenForBulkSeo({ category: 2 }));
+    expect(confirmTokenForBulkSeo({ category: 1 })).not.toBe(
+      confirmTokenForBulkSeo({ category: 2 })
+    );
   });
 });

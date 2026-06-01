@@ -56,17 +56,23 @@ export class YoastProvider implements SEOProvider {
     const result: SEOMeta = {};
     if (typeof meta.yoast_wpseo_title === 'string') result.title = meta.yoast_wpseo_title;
     else if (head.title) result.title = head.title;
-    if (typeof meta.yoast_wpseo_metadesc === 'string') result.description = meta.yoast_wpseo_metadesc;
+    if (typeof meta.yoast_wpseo_metadesc === 'string')
+      result.description = meta.yoast_wpseo_metadesc;
     else if (head.description) result.description = head.description;
-    if (typeof meta['yoast_wpseo_opengraph-title'] === 'string') result.og_title = meta['yoast_wpseo_opengraph-title'];
+    if (typeof meta['yoast_wpseo_opengraph-title'] === 'string')
+      result.og_title = meta['yoast_wpseo_opengraph-title'];
     else if (head.og_title) result.og_title = head.og_title;
-    if (typeof meta['yoast_wpseo_opengraph-description'] === 'string') result.og_description = meta['yoast_wpseo_opengraph-description'];
+    if (typeof meta['yoast_wpseo_opengraph-description'] === 'string')
+      result.og_description = meta['yoast_wpseo_opengraph-description'];
     else if (head.og_description) result.og_description = head.og_description;
-    if (typeof meta['yoast_wpseo_opengraph-image'] === 'string') result.og_image = meta['yoast_wpseo_opengraph-image'];
+    if (typeof meta['yoast_wpseo_opengraph-image'] === 'string')
+      result.og_image = meta['yoast_wpseo_opengraph-image'];
     else if (head.og_image && head.og_image[0]?.url) result.og_image = head.og_image[0].url;
-    if (typeof meta.yoast_wpseo_canonical === 'string') result.canonical = meta.yoast_wpseo_canonical;
+    if (typeof meta.yoast_wpseo_canonical === 'string')
+      result.canonical = meta.yoast_wpseo_canonical;
     else if (head.canonical) result.canonical = head.canonical;
-    if (typeof meta.yoast_wpseo_focuskw === 'string') result.focus_keyword = meta.yoast_wpseo_focuskw;
+    if (typeof meta.yoast_wpseo_focuskw === 'string')
+      result.focus_keyword = meta.yoast_wpseo_focuskw;
     return result;
   }
 

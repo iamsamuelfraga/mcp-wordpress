@@ -8,7 +8,12 @@ const inputSchema = z
     media_type: z.enum(['image', 'video', 'audio', 'application', 'text', 'file']).optional(),
     mime_type: z.string().optional(),
     search: z.string().optional(),
-    per_page: z.number().int().min(1).default(10).transform((v) => Math.min(v, 100)),
+    per_page: z
+      .number()
+      .int()
+      .min(1)
+      .default(10)
+      .transform((v) => Math.min(v, 100)),
     page: z.number().int().min(1).default(1),
     after: z.string().datetime({ offset: true }).optional(),
     before: z.string().datetime({ offset: true }).optional(),

@@ -33,14 +33,20 @@ describe('wp_media_delete', () => {
   it('requires delete-trash tier by default', async () => {
     const client = mockClient();
     await mediaDeleteTool(client).handler({ id: 50 });
-    const modeGuard = (client as unknown as { modeGuard: { require: ReturnType<typeof vi.fn> } }).modeGuard;
+    const modeGuard = (client as unknown as { modeGuard: { require: ReturnType<typeof vi.fn> } })
+      .modeGuard;
     expect(modeGuard.require).toHaveBeenCalledWith('delete-trash');
   });
 
   it('force=true requires hard-delete + confirm token', async () => {
     const client = mockClient();
-    await mediaDeleteTool(client).handler({ id: 50, force: true, confirm: 'DELETE_PERMANENTLY_50' });
-    const modeGuard = (client as unknown as { modeGuard: { require: ReturnType<typeof vi.fn> } }).modeGuard;
+    await mediaDeleteTool(client).handler({
+      id: 50,
+      force: true,
+      confirm: 'DELETE_PERMANENTLY_50',
+    });
+    const modeGuard = (client as unknown as { modeGuard: { require: ReturnType<typeof vi.fn> } })
+      .modeGuard;
     expect(modeGuard.require).toHaveBeenCalledWith('hard-delete');
   });
 
