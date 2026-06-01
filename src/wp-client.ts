@@ -78,6 +78,86 @@ export class WPClient {
     return result;
   }
 
+  /**
+   * Send a binary body (e.g., media upload). Bypasses the JSON serialization path of `request()`.
+   * Uses Content-Type and Content-Disposition headers per the WP REST media endpoint contract.
+   * Still goes through rate limiter, retry (retryable errors only), and audit/cache invalidation hooks.
+   */
+  async requestBinary<T>(
+    path: string,
+    opts: {
+      method: 'POST' | 'PUT';
+      bytes: Uint8Array;
+      filename: string;
+      mimeType: string;
+      query?: Record<string, string | number | boolean | undefined>;
+      cacheInvalidatePrefixes?: string[];
+    }
+  ): Promise<T> {
+    const url = this.buildUrl(path, opts.query);
+    const result = await this.limiter.schedule(() =>
+      retry(() => this.doBinaryFetch<T>(url, opts), { maxAttempts: 3, baseDelayMs: 1000 })
+    );
+    if (opts.cacheInvalidatePrefixes) {
+      for (const prefix of opts.cacheInvalidatePrefixes) {
+        this.cache.invalidate(prefix);
+      }
+    }
+    return result;
+  }
+
+  private async doBinaryFetch<T>(
+    url: string,
+    opts: {
+      method: 'POST' | 'PUT';
+      bytes: Uint8Array;
+      filename: string;
+      mimeType: string;
+    }
+  ): Promise<T> {
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), this.config.timeoutMs);
+
+    let response: Response;
+    try {
+      response = await fetch(url, {
+        method: opts.method,
+        headers: {
+          Authorization: this.authHeader,
+          'Content-Type': opts.mimeType,
+          'Content-Disposition': `attachment; filename="${opts.filename.replace(/"/g, '\\"')}"`,
+          Accept: 'application/json',
+          'User-Agent': 'mcp-wordpress/0.1.0',
+        },
+        body: opts.bytes,
+        signal: controller.signal,
+      });
+    } catch (err) {
+      if ((err as Error).name === 'AbortError') {
+        throw new WPError('timeout', `Binary upload timed out after ${this.config.timeoutMs}ms`);
+      }
+      throw new WPError('network', (err as Error).message);
+    } finally {
+      clearTimeout(timeoutId);
+    }
+
+    const text = await response.text();
+    let bodyJson: unknown = null;
+    if (text) {
+      try {
+        bodyJson = JSON.parse(text);
+      } catch {
+        bodyJson = { code: 'invalid_json', message: text.slice(0, 200) };
+      }
+    }
+
+    if (!response.ok) {
+      throw mapWPRestError(response.status, bodyJson as { code: string; message: string });
+    }
+
+    return bodyJson as T;
+  }
+
   private async doFetch<T>(url: string, method: string, body: unknown): Promise<T> {
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), this.config.timeoutMs);
