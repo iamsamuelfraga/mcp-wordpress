@@ -1,0 +1,16 @@
+# Copyright (C) 2026 Samuel Fraga
+# This file is distributed under the MIT license.
+msgid ""
+msgstr ""
+"Project-Id-Version: MCP WordPress Bridge 1.0.0\n"
+"Report-Msgid-Bugs-To: https://github.com/iamsamuelfraga/mcp-wordpress/issues\n"
+"POT-Creation-Date: 2026-06-01T00:00:00+00:00\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: \n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: mcp-wordpress-bridge\n"
+"X-Domain: mcp-wordpress-bridge\n"
+
+# No translatable strings in v1.0.0.
