@@ -9,7 +9,7 @@ A [Model Context Protocol](https://modelcontextprotocol.io) server that gives Cl
 
 **Status:** v0.1 — early development. Read-only foundation working. Write tools, SEO tools, and the companion plugin land in subsequent releases.
 
-## v0.3 — what works today
+## v0.4 — what works today
 
 ### System
 - `wp_health_check` — verify connectivity, detect REST namespaces, detect MCP Bridge and SEO plugins
@@ -30,6 +30,12 @@ A [Model Context Protocol](https://modelcontextprotocol.io) server that gives Cl
 - `wp_pages_create` — create with hierarchy (parent) and ordering (menu_order)
 - `wp_pages_update` — partial update including re-parenting
 - `wp_pages_delete` — to trash by default; force+confirm for hard delete
+
+### Media (full CRUD)
+- `wp_media_list` — list with filters (media_type, mime_type, search, date range, parent post)
+- `wp_media_upload` — upload from URL or base64; optional title/alt_text/caption/description; max 25 MB
+- `wp_media_set_alt_text` — update alt_text + caption + description for accessibility and SEO
+- `wp_media_delete` — to trash by default; force+confirm for hard delete
 
 ## Architecture
 
