@@ -103,6 +103,35 @@ Restart Claude Desktop.
 
 In Claude, ask: *"Run a health check on my WordPress site."* — you should see your site title, the detected REST namespaces, and whether SEO plugins are present.
 
+## Companion plugin (optional but recommended)
+
+For full SEO functionality (rendering meta description, Open Graph, Twitter Card, JSON-LD, and per-post robots directives in your site's `<head>`), install the **MCP WordPress Bridge** companion plugin on your WordPress site.
+
+### Install via GitHub Releases
+
+1. Download `mcp-wordpress-bridge-X.Y.Z.zip` from the [Releases page](https://github.com/iamsamuelfraga/mcp-wordpress/releases).
+2. In `wp-admin`, go to Plugins → Add New → Upload Plugin → choose the zip → Install → Activate.
+3. No further configuration needed. The plugin auto-detects Yoast / Rank Math / AIOSEO / SEOPress and defaults to coexist mode (no double-rendering).
+
+### Mode constants (optional, in `wp-config.php`)
+
+```php
+define('MCP_BRIDGE_MODE', 'coexist'); // default: skip if another SEO plugin is active
+// define('MCP_BRIDGE_MODE', 'override'); // always render our meta
+// define('MCP_BRIDGE_MODE', 'disable');  // don't render anything (data layer only)
+```
+
+### What the plugin exposes
+
+Once installed, the MCP server detects the bridge via `wp_health_check` (look for `bridge.installed: true`). New REST endpoints become available under `/wp-json/mcp/v1/*`:
+
+- `GET /info` — plugin version, capabilities, detected SEO plugins
+- `GET|POST|DELETE /seo/{post_id}` — read/write/clear our SEO meta for a post
+- `GET /plugins` — active plugins list
+- `GET /theme` — active theme info
+- `GET /permalinks` — read-only permalink structure
+- `GET /health` — health check (no auth)
+
 ## Configuration
 
 All settings via environment variables:
