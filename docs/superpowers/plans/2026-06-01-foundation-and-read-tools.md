@@ -6,7 +6,7 @@
 
 **Architecture:** TypeScript / Node ≥22, ESM modules. `WPClient` composes rate limiter (Bottleneck) + retry + LRU+TTL cache + mode guard + audit log + structured error mapping. Tools are factory functions returning `{ name, description, inputSchema, handler }` registered into the MCP `Server`. Stdio transport, JSON-RPC over stdin/stdout, all logs to stderr. Same engineering patterns as `mcp-pipedrive`.
 
-**Tech Stack:** `@modelcontextprotocol/sdk` ^1.x, `zod` ^3.23, `bottleneck` ^2.19, `winston` ^3.13, `lru-cache` ^11, `vitest` ^4, `typescript` ^5.6, `eslint` ^9 + `typescript-eslint` ^8, `prettier` ^3.
+**Tech Stack:** `@modelcontextprotocol/sdk` ^1.x, `zod` ^3.23, `bottleneck` ^2.19, `winston` ^3.13, `lru-cache` ^11, `vitest` ^2, `typescript` ^5.6, `eslint` ^9 + `typescript-eslint` ^8, `prettier` ^3.
 
 **Spec reference:** `docs/superpowers/specs/2026-06-01-mcp-wordpress-design.md`
 
