@@ -4,6 +4,8 @@ import { getSystemTools } from './system/index.js';
 import { getPostsTools } from './posts/index.js';
 import { getPagesTools } from './pages/index.js';
 import { getMediaTools } from './media/index.js';
+import { getTaxonomiesTools } from './taxonomies/index.js';
+import { getSearchTools } from './search/index.js';
 
 export function getAllTools(client: WPClient): ToolDefinition[] {
   const allowed = client.config.toolsets;
@@ -13,6 +15,8 @@ export function getAllTools(client: WPClient): ToolDefinition[] {
   if (allowed.has('posts')) tools.push(...getPostsTools(client));
   if (allowed.has('pages')) tools.push(...getPagesTools(client));
   if (allowed.has('media')) tools.push(...getMediaTools(client));
+  if (allowed.has('taxonomies')) tools.push(...getTaxonomiesTools(client));
+  if (allowed.has('search')) tools.push(...getSearchTools(client));
 
   return tools;
 }
