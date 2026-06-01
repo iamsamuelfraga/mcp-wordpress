@@ -9,10 +9,20 @@ A [Model Context Protocol](https://modelcontextprotocol.io) server that gives Cl
 
 **Status:** v0.1 — early development. Read-only foundation working. Write tools, SEO tools, and the companion plugin land in subsequent releases.
 
-## v0.1 — what works today
+## v0.2 — what works today
 
+### System
 - `wp_health_check` — verify connectivity, detect REST namespaces, detect MCP Bridge and SEO plugins
-- `wp_posts_list` — list posts with filters (status, search, author, categories, tags, date range, ordering, pagination)
+
+### Posts (full CRUD)
+- `wp_posts_list` — list with filters (status, search, author, categories, tags, date range, ordering, pagination)
+- `wp_posts_get` — fetch a single post by id with full content
+- `wp_posts_create` — create a draft (default) or any status (publish/future/private require publish tier)
+- `wp_posts_update` — partial update by id
+- `wp_posts_publish` — shortcut to set status=publish
+- `wp_posts_schedule` — schedule for future publication (date must be in the future)
+- `wp_posts_delete` — to trash by default; force+confirm for hard delete (MODE=full)
+- `wp_posts_get_revisions` — list revisions/autosaves of a post
 
 ## Architecture
 
