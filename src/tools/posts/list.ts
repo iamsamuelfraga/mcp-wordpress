@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import type { WPClient } from '../../wp-client.js';
 import { defineTool, type ToolDefinition } from '../tool.js';
+import { normalizePost, type WPPost } from './helpers/normalize.js';
 
 const inputSchema = z
   .object({
@@ -22,54 +23,6 @@ const inputSchema = z
     before: z.string().datetime().optional(),
   })
   .strict();
-
-interface WPPost {
-  id: number;
-  date: string;
-  modified: string;
-  slug: string;
-  status: string;
-  type: string;
-  link: string;
-  title: { rendered: string };
-  excerpt: { rendered: string };
-  author: number;
-  categories: number[];
-  tags: number[];
-  featured_media: number;
-}
-
-interface NormalizedPost {
-  id: number;
-  date: string;
-  modified: string;
-  slug: string;
-  status: string;
-  link: string;
-  title: string;
-  excerpt: string;
-  author_id: number;
-  category_ids: number[];
-  tag_ids: number[];
-  featured_media_id: number | null;
-}
-
-function normalize(post: WPPost): NormalizedPost {
-  return {
-    id: post.id,
-    date: post.date,
-    modified: post.modified,
-    slug: post.slug,
-    status: post.status,
-    link: post.link,
-    title: post.title?.rendered ?? '',
-    excerpt: post.excerpt?.rendered ?? '',
-    author_id: post.author,
-    category_ids: post.categories ?? [],
-    tag_ids: post.tags ?? [],
-    featured_media_id: post.featured_media || null,
-  };
-}
 
 export function postsListTool(client: WPClient): ToolDefinition {
   return defineTool(client, {
@@ -99,7 +52,7 @@ export function postsListTool(client: WPClient): ToolDefinition {
         count: posts.length,
         page: input.page,
         per_page: input.per_page,
-        posts: posts.map(normalize),
+        posts: posts.map((p) => normalizePost(p)),
       };
     },
   });
