@@ -41,14 +41,26 @@ function mockClient(): {
   return { client, requestBinary, request };
 }
 
+interface BinaryCall {
+  0: string;
+  1: { method: string; mimeType: string; filename: string; bytes: Uint8Array };
+}
+
+interface MetaCall {
+  0: string;
+  1: { method: string; body: Record<string, unknown> };
+}
+
 describe('wp_media_upload', () => {
   beforeEach(() => {
-    vi.spyOn(globalThis, 'fetch' as never).mockImplementation(async () => {
+    vi.spyOn(globalThis, 'fetch' as never).mockImplementation(() => {
       const bytes = new Uint8Array([1, 2, 3, 4]);
-      return new Response(bytes, {
-        status: 200,
-        headers: { 'content-type': 'image/jpeg' },
-      });
+      return Promise.resolve(
+        new Response(bytes, {
+          status: 200,
+          headers: { 'content-type': 'image/jpeg' },
+        })
+      );
     });
   });
   afterEach(() => {
@@ -64,7 +76,7 @@ describe('wp_media_upload', () => {
     });
     expect(result.ok).toBe(true);
     expect(requestBinary).toHaveBeenCalledTimes(1);
-    const call = requestBinary.mock.calls[0];
+    const call = requestBinary.mock.calls[0] as unknown as BinaryCall;
     expect(call[0]).toBe('/wp/v2/media');
     expect(call[1].method).toBe('POST');
     expect(call[1].mimeType).toBe('image/jpeg');
@@ -84,7 +96,7 @@ describe('wp_media_upload', () => {
       expect.objectContaining({ method: 'GET' })
     );
     expect(requestBinary).toHaveBeenCalledTimes(1);
-    const call = requestBinary.mock.calls[0];
+    const call = requestBinary.mock.calls[0] as unknown as BinaryCall;
     expect(call[1].filename).toBe('picture.jpg');
     expect(call[1].mimeType).toBe('image/jpeg');
   });
@@ -101,7 +113,7 @@ describe('wp_media_upload', () => {
       title: 'Cat photo',
     });
     expect(request).toHaveBeenCalledTimes(1);
-    const metaCall = request.mock.calls[0];
+    const metaCall = request.mock.calls[0] as unknown as MetaCall;
     expect(metaCall[0]).toBe('/wp/v2/media/100');
     expect(metaCall[1].method).toBe('POST');
     expect(metaCall[1].body).toMatchObject({ alt_text: 'a cat', title: 'Cat photo' });
