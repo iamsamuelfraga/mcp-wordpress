@@ -8,6 +8,8 @@ import { AuditLog } from './utils/audit.js';
 import { createRateLimiter } from './utils/rate-limiter.js';
 import { retry } from './utils/retry.js';
 import { WPError, mapWPRestError } from './utils/errors.js';
+import type { SEOProvider } from './seo/provider.js';
+import { createSEOProvider } from './seo/factory.js';
 
 interface RequestOptions {
   method?: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
@@ -24,6 +26,7 @@ export class WPClient {
   readonly audit: AuditLog;
   private readonly limiter: Bottleneck;
   private readonly authHeader: string;
+  private _seoProvider: SEOProvider | undefined;
 
   constructor(public readonly config: AppConfig) {
     this.logger = new Logger(config.logLevel);
@@ -45,6 +48,13 @@ export class WPClient {
       }
     }
     return url.toString();
+  }
+
+  async getSeoProvider(): Promise<SEOProvider> {
+    if (!this._seoProvider) {
+      this._seoProvider = await createSEOProvider(this, this.config);
+    }
+    return this._seoProvider;
   }
 
   async request<T>(path: string, opts: RequestOptions = {}): Promise<T> {
