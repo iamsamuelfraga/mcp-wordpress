@@ -44,7 +44,12 @@ describe('wp_posts_list', () => {
     if (result.ok) {
       const data = result.data as { posts: Array<{ id: number; title: string }> };
       expect(data.posts).toHaveLength(1);
-      expect(data.posts[0]).toMatchObject({ id: 123, title: 'Hello', status: 'publish', slug: 'hello' });
+      expect(data.posts[0]).toMatchObject({
+        id: 123,
+        title: 'Hello',
+        status: 'publish',
+        slug: 'hello',
+      });
     }
   });
 
@@ -60,7 +65,7 @@ describe('wp_posts_list', () => {
       tags: [3],
     });
     const reqMock = (client as unknown as { request: ReturnType<typeof vi.fn> }).request;
-    const callArgs = reqMock.mock.calls[0];
+    const callArgs = reqMock.mock.calls[0] as [string, { query: Record<string, unknown> }];
     expect(callArgs[0]).toBe('/wp/v2/posts');
     expect(callArgs[1].query).toMatchObject({
       status: 'draft',
@@ -85,7 +90,8 @@ describe('wp_posts_list', () => {
     const tool = postsListTool(client);
     await tool.handler({});
     const reqMock = (client as unknown as { request: ReturnType<typeof vi.fn> }).request;
-    expect(reqMock.mock.calls[0][1].query.per_page).toBe(10);
+    const firstCall = reqMock.mock.calls[0] as [string, { query: { per_page: number } }];
+    expect(firstCall[1].query.per_page).toBe(10);
 
     await tool.handler({ per_page: 999 });
     const last = reqMock.mock.calls.at(-1) as [string, { query: { per_page: number } }];

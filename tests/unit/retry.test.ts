@@ -28,7 +28,11 @@ describe('retry', () => {
 
   it('retries up to maxAttempts on retryable errors', async () => {
     const err = new WPError('rate_limited', 'busy', {}, 429);
-    const fn = vi.fn().mockRejectedValueOnce(err).mockRejectedValueOnce(err).mockResolvedValueOnce('ok');
+    const fn = vi
+      .fn()
+      .mockRejectedValueOnce(err)
+      .mockRejectedValueOnce(err)
+      .mockResolvedValueOnce('ok');
     const result = await retry(fn, { maxAttempts: 3, baseDelayMs: 0 });
     expect(result).toBe('ok');
     expect(fn).toHaveBeenCalledTimes(3);

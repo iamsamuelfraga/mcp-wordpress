@@ -20,7 +20,10 @@ export function fail(
   message: string,
   request_id: string,
   details?: unknown
-): { ok: false; error: { code: ErrorCode; message: string; request_id: string; details?: unknown } } {
+): {
+  ok: false;
+  error: { code: ErrorCode; message: string; request_id: string; details?: unknown };
+} {
   return {
     ok: false,
     error: { code, message, request_id, ...(details !== undefined ? { details } : {}) },
@@ -30,7 +33,10 @@ export function fail(
 export function failFromError(
   err: unknown,
   request_id: string
-): { ok: false; error: { code: ErrorCode; message: string; request_id: string; details?: unknown } } {
+): {
+  ok: false;
+  error: { code: ErrorCode; message: string; request_id: string; details?: unknown };
+} {
   if (err instanceof WPError) {
     return fail(err.code, err.message, request_id, err.details);
   }

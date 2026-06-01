@@ -1,5 +1,5 @@
 // src/tools/tool.ts
-import { z } from 'zod';
+import type { z } from 'zod';
 import { performance } from 'node:perf_hooks';
 import type { WPClient } from '../wp-client.js';
 import type { ToolResponse, Toolset } from '../types.js';
@@ -51,7 +51,7 @@ export function defineTool<TInput extends z.ZodTypeAny, TOutput>(
       }
 
       try {
-        const data = await options.run(parsed.data, { client, requestId });
+        const data = await options.run(parsed.data as z.infer<TInput>, { client, requestId });
         const duration_ms = Math.round(performance.now() - startedAt);
         return ok(data, { request_id: requestId, duration_ms });
       } catch (err) {

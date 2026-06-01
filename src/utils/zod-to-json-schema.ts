@@ -10,10 +10,10 @@ export interface McpInputSchema {
 }
 
 export function zodToJsonSchema(schema: z.ZodTypeAny): McpInputSchema {
-  const json = convert(schema, { target: 'jsonSchema7', $refStrategy: 'none' }) as Record<
-    string,
-    unknown
-  >;
+  const json = convert(schema as Parameters<typeof convert>[0], {
+    target: 'jsonSchema7',
+    $refStrategy: 'none',
+  }) as Record<string, unknown>;
   const properties = (json.properties as Record<string, unknown> | undefined) ?? {};
   const required = Array.isArray(json.required) ? (json.required as string[]) : undefined;
   const out: McpInputSchema = { type: 'object', properties };

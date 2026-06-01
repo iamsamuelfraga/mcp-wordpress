@@ -6,7 +6,19 @@ describe('loadConfig', () => {
 
   beforeEach(() => {
     for (const k of Object.keys(process.env)) {
-      if (k.startsWith('WP_') || ['MODE', 'TOOLSETS', 'RATE_LIMIT_RPS', 'CACHE_TTL_SECONDS', 'LOG_LEVEL', 'AUDIT_LOG_PATH', 'SEO_PROVIDER', 'TIMEOUT_MS'].includes(k)) {
+      if (
+        k.startsWith('WP_') ||
+        [
+          'MODE',
+          'TOOLSETS',
+          'RATE_LIMIT_RPS',
+          'CACHE_TTL_SECONDS',
+          'LOG_LEVEL',
+          'AUDIT_LOG_PATH',
+          'SEO_PROVIDER',
+          'TIMEOUT_MS',
+        ].includes(k)
+      ) {
         delete process.env[k];
       }
     }

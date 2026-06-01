@@ -26,7 +26,10 @@ export class AuditLog {
       await mkdir(dirname(this.path), { recursive: true });
       this.initialized = true;
     } catch (err) {
-      this.logger.warn('Failed to create audit log directory', { path: this.path, err: String(err) });
+      this.logger.warn('Failed to create audit log directory', {
+        path: this.path,
+        err: String(err),
+      });
     }
   }
 

@@ -1,5 +1,5 @@
 // src/wp-client.ts
-import Bottleneck from 'bottleneck';
+import type Bottleneck from 'bottleneck';
 import type { AppConfig } from './config.js';
 import { Logger } from './utils/logger.js';
 import { ResponseCache } from './utils/cache.js';
@@ -31,7 +31,9 @@ export class WPClient {
     this.modeGuard = new ModeGuard(config.mode);
     this.audit = new AuditLog(config.auditLogPath, this.logger);
     this.limiter = createRateLimiter(config.rateLimitRps);
-    const credentials = Buffer.from(`${config.wp.user}:${config.wp.appPassword}`).toString('base64');
+    const credentials = Buffer.from(`${config.wp.user}:${config.wp.appPassword}`).toString(
+      'base64'
+    );
     this.authHeader = `Basic ${credentials}`;
   }
 

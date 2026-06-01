@@ -40,7 +40,11 @@ export function mapWPRestError(httpStatus: number, body: WPRestErrorBody): WPErr
     );
   }
 
-  if (httpStatus === 401 || body.code === 'rest_not_logged_in' || body.code === 'rest_authentication_failed') {
+  if (
+    httpStatus === 401 ||
+    body.code === 'rest_not_logged_in' ||
+    body.code === 'rest_authentication_failed'
+  ) {
     return new WPError(
       'auth_failed',
       'Authentication failed. Verify WP_USER and that WP_APP_PASSWORD is a valid Application Password (24 chars, displayed as 6 groups of 4 in WP Admin).',

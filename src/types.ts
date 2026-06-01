@@ -19,4 +19,12 @@ export type ToolResponse<T> =
   | { ok: true; data: T; meta: ToolMeta }
   | { ok: false; error: ToolError };
 
-export type Toolset = 'posts' | 'pages' | 'media' | 'taxonomies' | 'search' | 'seo' | 'bulk' | 'system';
+export type Toolset =
+  | 'posts'
+  | 'pages'
+  | 'media'
+  | 'taxonomies'
+  | 'search'
+  | 'seo'
+  | 'bulk'
+  | 'system';

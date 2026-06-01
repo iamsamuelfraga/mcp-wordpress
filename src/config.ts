@@ -7,7 +7,16 @@ export class ConfigError extends Error {
   }
 }
 
-const VALID_TOOLSETS = ['posts', 'pages', 'media', 'taxonomies', 'search', 'seo', 'bulk', 'system'] as const;
+const VALID_TOOLSETS = [
+  'posts',
+  'pages',
+  'media',
+  'taxonomies',
+  'search',
+  'seo',
+  'bulk',
+  'system',
+] as const;
 
 const rawSchema = z.object({
   WP_URL: z
@@ -47,14 +56,18 @@ export interface AppConfig {
 export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
   const parsed = rawSchema.safeParse(env);
   if (!parsed.success) {
-    const issues = parsed.error.issues.map((i) => `  - ${i.path.join('.')}: ${i.message}`).join('\n');
+    const issues = parsed.error.issues
+      .map((i) => `  - ${i.path.join('.')}: ${i.message}`)
+      .join('\n');
     throw new ConfigError(`Invalid configuration:\n${issues}`);
   }
   const raw = parsed.data;
 
   let toolsets: Set<string>;
   if (raw.TOOLSETS) {
-    const requested = raw.TOOLSETS.split(',').map((t) => t.trim()).filter(Boolean);
+    const requested = raw.TOOLSETS.split(',')
+      .map((t) => t.trim())
+      .filter(Boolean);
     for (const t of requested) {
       if (!VALID_TOOLSETS.includes(t as (typeof VALID_TOOLSETS)[number])) {
         throw new ConfigError(`Invalid toolset "${t}". Valid: ${VALID_TOOLSETS.join(', ')}`);
