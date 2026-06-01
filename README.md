@@ -2,7 +2,101 @@
 
 > Model Context Protocol server for WordPress — content, SEO and marketing automation
 
-Work in progress. See `docs/superpowers/specs/2026-06-01-mcp-wordpress-design.md` for the design.
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![Node Version](https://img.shields.io/badge/node-%3E%3D22-brightgreen)](https://nodejs.org)
+
+A [Model Context Protocol](https://modelcontextprotocol.io) server that gives Claude (or any MCP-compatible LLM) direct access to a self-hosted WordPress site over its REST API.
+
+**Status:** v0.1 — early development. Read-only foundation working. Write tools, SEO tools, and the companion plugin land in subsequent releases.
+
+## v0.1 — what works today
+
+- `wp_health_check` — verify connectivity, detect REST namespaces, detect MCP Bridge and SEO plugins
+- `wp_posts_list` — list posts with filters (status, search, author, categories, tags, date range, ordering, pagination)
+
+## Architecture
+
+- TypeScript / Node ≥22, ESM modules
+- `@modelcontextprotocol/sdk` over stdio transport
+- Application Password authentication (native since WP 5.6)
+- Rate limiting (Bottleneck), retry with exponential backoff, in-memory LRU+TTL cache
+- Three operational modes: `read-only` / `safe` (default) / `full`
+- Audit log of all write operations
+
+See `docs/superpowers/specs/2026-06-01-mcp-wordpress-design.md` for the full design.
+
+## Installation
+
+```bash
+npm install -g @iamsamuelfraga/mcp-wordpress
+```
+
+Or via `npx` (no installation):
+
+```bash
+npx -y @iamsamuelfraga/mcp-wordpress
+```
+
+## Setup
+
+### 1. Create an Application Password in WordPress
+
+Go to **WP Admin → Users → Your Profile → Application Passwords**. Enter a name (e.g., "Claude MCP") and click "Add New Application Password". Copy the 24-character password (formatted as 6 groups of 4 characters).
+
+### 2. Configure Claude Desktop
+
+Edit `~/Library/Application Support/Claude/claude_desktop_config.json` (macOS):
+
+```json
+{
+  "mcpServers": {
+    "wordpress": {
+      "command": "npx",
+      "args": ["-y", "@iamsamuelfraga/mcp-wordpress"],
+      "env": {
+        "WP_URL": "https://your-site.com",
+        "WP_USER": "your_admin_username",
+        "WP_APP_PASSWORD": "xxxx xxxx xxxx xxxx xxxx xxxx",
+        "MODE": "safe"
+      }
+    }
+  }
+}
+```
+
+Restart Claude Desktop.
+
+### 3. Verify
+
+In Claude, ask: *"Run a health check on my WordPress site."* — you should see your site title, the detected REST namespaces, and whether SEO plugins are present.
+
+## Configuration
+
+All settings via environment variables:
+
+| Variable | Required | Default | Description |
+|---|---|---|---|
+| `WP_URL` | yes | — | Base URL of your WordPress site |
+| `WP_USER` | yes | — | WordPress username |
+| `WP_APP_PASSWORD` | yes | — | Application Password (24 chars, with or without spaces) |
+| `MODE` | no | `safe` | `read-only` \| `safe` \| `full` |
+| `TOOLSETS` | no | all | Comma-separated: `posts,pages,media,taxonomies,search,seo,bulk,system` |
+| `RATE_LIMIT_RPS` | no | `10` | Requests per second cap |
+| `CACHE_TTL_SECONDS` | no | `300` | In-memory cache TTL |
+| `LOG_LEVEL` | no | `info` | `debug` \| `info` \| `warn` \| `error` |
+| `SEO_PROVIDER` | no | `auto` | `auto` \| `bridge` \| `yoast` \| `rankmath` \| `null` |
+| `TIMEOUT_MS` | no | `30000` | Per-request timeout |
+| `AUDIT_LOG_PATH` | no | `~/.local/state/mcp-wordpress/audit.log` | Where write ops are logged |
+
+## Development
+
+```bash
+git clone https://github.com/iamsamuelfraga/mcp-wordpress.git
+cd mcp-wordpress
+npm install
+npm run build
+npm test
+```
 
 ## Integration tests (Docker)
 
@@ -22,3 +116,7 @@ npm run test:integration
 # 4. Tear down
 docker compose -f docker-compose.test.yml down -v
 ```
+
+## License
+
+MIT © 2026 Samuel Fraga

@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "wordpress": {
+      "command": "npx",
+      "args": ["-y", "@iamsamuelfraga/mcp-wordpress"],
+      "env": {
+        "WP_URL": "https://your-site.com",
+        "WP_USER": "your_admin_username",
+        "WP_APP_PASSWORD": "xxxx xxxx xxxx xxxx xxxx xxxx",
+        "MODE": "safe"
+      }
+    }
+  }
+}
