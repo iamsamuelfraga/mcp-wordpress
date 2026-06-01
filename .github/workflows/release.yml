@@ -1,0 +1,70 @@
+name: Release
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  build-plugin-zip:
+    name: Build companion plugin zip
+    runs-on: ubuntu-latest
+    outputs:
+      zip-name: ${{ steps.zip.outputs.name }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Determine zip name
+        id: zip
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          echo "name=mcp-wordpress-bridge-${VERSION}.zip" >> $GITHUB_OUTPUT
+
+      - name: Create plugin zip
+        run: |
+          cd wp-plugin
+          zip -r "../${{ steps.zip.outputs.name }}" . -x '*.DS_Store' '__MACOSX/*' '*.git*'
+
+      - name: Upload zip artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: companion-plugin-zip
+          path: ${{ steps.zip.outputs.name }}
+          retention-days: 90
+
+  release:
+    name: Release to npm + GitHub
+    needs: build-plugin-zip
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      issues: write
+      pull-requests: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: https://registry.npmjs.org
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build
+        run: npm run build
+
+      - name: Download plugin zip
+        uses: actions/download-artifact@v4
+        with:
+          name: companion-plugin-zip
+
+      - name: Run semantic-release
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: npx semantic-release
