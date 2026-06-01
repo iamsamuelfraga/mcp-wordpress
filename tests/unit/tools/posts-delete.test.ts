@@ -2,6 +2,18 @@ import { describe, it, expect, vi } from 'vitest';
 import type { WPClient } from '../../../src/wp-client.js';
 import { postsDeleteTool } from '../../../src/tools/posts/delete.js';
 
+interface RequestCall {
+  0: string;
+  1: {
+    method?: string;
+    query?: Record<string, unknown>;
+  };
+}
+
+interface AuditEntry {
+  tool: string;
+}
+
 function mockClient(result: unknown = { deleted: false, id: 99 }): WPClient {
   return {
     request: vi.fn().mockResolvedValue(result),
@@ -18,9 +30,10 @@ describe('wp_posts_delete', () => {
     const result = await postsDeleteTool(client).handler({ id: 99 });
     expect(result.ok).toBe(true);
     const req = (client as unknown as { request: ReturnType<typeof vi.fn> }).request;
-    expect(req.mock.calls[0][0]).toBe('/wp/v2/posts/99');
-    expect(req.mock.calls[0][1].method).toBe('DELETE');
-    expect(req.mock.calls[0][1].query).toMatchObject({ force: false });
+    const call = req.mock.calls[0] as unknown as RequestCall;
+    expect(call[0]).toBe('/wp/v2/posts/99');
+    expect(call[1].method).toBe('DELETE');
+    expect(call[1].query).toMatchObject({ force: false });
   });
 
   it('requires delete-trash tier by default', async () => {
@@ -36,7 +49,8 @@ describe('wp_posts_delete', () => {
     const modeGuard = (client as unknown as { modeGuard: { require: ReturnType<typeof vi.fn> } }).modeGuard;
     expect(modeGuard.require).toHaveBeenCalledWith('hard-delete');
     const req = (client as unknown as { request: ReturnType<typeof vi.fn> }).request;
-    expect(req.mock.calls[0][1].query).toMatchObject({ force: true });
+    const call = req.mock.calls[0] as unknown as RequestCall;
+    expect(call[1].query).toMatchObject({ force: true });
   });
 
   it('force=true without correct confirm token errors confirm_required', async () => {
@@ -57,6 +71,7 @@ describe('wp_posts_delete', () => {
     const client = mockClient();
     await postsDeleteTool(client).handler({ id: 99 });
     const audit = (client as unknown as { audit: { write: ReturnType<typeof vi.fn> } }).audit;
-    expect(audit.write.mock.calls[0][0].tool).toBe('wp_posts_delete');
+    const entry = audit.write.mock.calls[0][0] as AuditEntry;
+    expect(entry.tool).toBe('wp_posts_delete');
   });
 });

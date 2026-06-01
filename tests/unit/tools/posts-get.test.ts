@@ -46,15 +46,17 @@ describe('wp_posts_get', () => {
     const client = mockClient(sample);
     await postsGetTool(client).handler({ id: 42 });
     const req = (client as unknown as { request: ReturnType<typeof vi.fn> }).request;
-    expect(req.mock.calls[0][0]).toBe('/wp/v2/posts/42');
-    expect(req.mock.calls[0][1].query).toMatchObject({ context: 'edit' });
+    const call = req.mock.calls[0] as [string, { query: Record<string, unknown> }];
+    expect(call[0]).toBe('/wp/v2/posts/42');
+    expect(call[1].query).toMatchObject({ context: 'edit' });
   });
 
   it('supports context=view explicitly', async () => {
     const client = mockClient(sample);
     await postsGetTool(client).handler({ id: 42, context: 'view' });
     const req = (client as unknown as { request: ReturnType<typeof vi.fn> }).request;
-    expect(req.mock.calls[0][1].query).toMatchObject({ context: 'view' });
+    const call = req.mock.calls[0] as [string, { query: Record<string, unknown> }];
+    expect(call[1].query).toMatchObject({ context: 'view' });
   });
 
   it('rejects non-integer id', async () => {

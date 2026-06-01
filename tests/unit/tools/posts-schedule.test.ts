@@ -2,6 +2,13 @@ import { describe, it, expect, vi } from 'vitest';
 import type { WPClient } from '../../../src/wp-client.js';
 import { postsScheduleTool } from '../../../src/tools/posts/schedule.js';
 
+interface RequestCall {
+  0: string;
+  1: {
+    body?: Record<string, unknown>;
+  };
+}
+
 const scheduledSample = {
   id: 80,
   date: '2026-12-25T09:00:00',
@@ -38,7 +45,8 @@ describe('wp_posts_schedule', () => {
     });
     expect(result.ok).toBe(true);
     const req = (client as unknown as { request: ReturnType<typeof vi.fn> }).request;
-    expect(req.mock.calls[0][1].body).toMatchObject({ status: 'future', date: '2026-12-25T09:00:00Z' });
+    const call = req.mock.calls[0] as unknown as RequestCall;
+    expect(call[1].body).toMatchObject({ status: 'future', date: '2026-12-25T09:00:00Z' });
   });
 
   it('rejects date in the past', async () => {

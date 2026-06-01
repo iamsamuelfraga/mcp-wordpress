@@ -2,6 +2,18 @@ import { describe, it, expect, vi } from 'vitest';
 import type { WPClient } from '../../../src/wp-client.js';
 import { postsPublishTool } from '../../../src/tools/posts/publish.js';
 
+interface RequestCall {
+  0: string;
+  1: {
+    method?: string;
+    body?: Record<string, unknown>;
+  };
+}
+
+interface AuditEntry {
+  tool: string;
+}
+
 const publishedSample = {
   id: 75,
   date: '2026-06-01T10:00:00',
@@ -35,9 +47,10 @@ describe('wp_posts_publish', () => {
     const result = await postsPublishTool(client).handler({ id: 75 });
     expect(result.ok).toBe(true);
     const req = (client as unknown as { request: ReturnType<typeof vi.fn> }).request;
-    expect(req.mock.calls[0][0]).toBe('/wp/v2/posts/75');
-    expect(req.mock.calls[0][1].method).toBe('POST');
-    expect(req.mock.calls[0][1].body).toEqual({ status: 'publish' });
+    const call = req.mock.calls[0] as unknown as RequestCall;
+    expect(call[0]).toBe('/wp/v2/posts/75');
+    expect(call[1].method).toBe('POST');
+    expect(call[1].body).toEqual({ status: 'publish' });
   });
 
   it('requires publish tier', async () => {
@@ -51,7 +64,8 @@ describe('wp_posts_publish', () => {
     const client = mockClient(publishedSample);
     await postsPublishTool(client).handler({ id: 75 });
     const audit = (client as unknown as { audit: { write: ReturnType<typeof vi.fn> } }).audit;
-    expect(audit.write.mock.calls[0][0].tool).toBe('wp_posts_publish');
+    const entry = audit.write.mock.calls[0][0] as AuditEntry;
+    expect(entry.tool).toBe('wp_posts_publish');
   });
 
   it('rejects non-integer id', async () => {

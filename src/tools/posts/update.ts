@@ -21,10 +21,7 @@ const inputSchema = z
   })
   .strict()
   .refine(
-    (v) => {
-      const { id: _id, ...rest } = v;
-      return Object.keys(rest).length > 0;
-    },
+    (v) => Object.keys(v).filter((k) => k !== 'id').length > 0,
     { message: 'at least one updatable field is required besides id' }
   );
 
