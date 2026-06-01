@@ -9,7 +9,7 @@ A [Model Context Protocol](https://modelcontextprotocol.io) server that gives Cl
 
 **Status:** v0.1 — early development. Read-only foundation working. Write tools, SEO tools, and the companion plugin land in subsequent releases.
 
-## v0.8 — what works today
+## v0.9 — what works today
 
 ### System
 - `wp_health_check` — verify connectivity, detect REST namespaces, detect MCP Bridge and SEO plugins
@@ -57,6 +57,11 @@ A [Model Context Protocol](https://modelcontextprotocol.io) server that gives Cl
 - `wp_bulk_update_seo` — apply same SEO meta to many posts via active provider. Dry-run by default; apply with confirm token.
 
 Both bulk tools require `MODE=full` (set `MODE=full` env var). The dry-run response includes the exact `confirm_token` you need to pass to actually apply the change.
+
+### System
+- `wp_health_check` (covered earlier) — REST namespaces + bridge + SEO plugin detection
+- `wp_get_site_info` — title, tagline, URL, language, timezone, sitemap URL, posts-per-page
+- `wp_detect_page_builder` — warn when Elementor/Divi/Beaver/WPBakery is active (their content can't be edited via posts tools)
 
 ## Architecture
 
@@ -189,6 +194,18 @@ npm run test:integration
 # 4. Tear down
 docker compose -f docker-compose.test.yml down -v
 ```
+
+## Releases
+
+This project uses [semantic-release](https://github.com/semantic-release/semantic-release) to automate versioning, changelog generation, and publishing. Every push to `main` runs the release workflow:
+
+- Inspects commits using [Conventional Commits](https://www.conventionalcommits.org/) (`feat:`, `fix:`, `chore:`, `docs:`, `refactor:`, etc.).
+- Bumps the version accordingly (patch / minor / major).
+- Updates `CHANGELOG.md`.
+- Publishes to npm as `@iamsamuelfraga/mcp-wordpress`.
+- Creates a GitHub Release with the companion plugin `.zip` attached.
+
+To enable npm publishing, the repository owner must add an `NPM_TOKEN` secret in GitHub repo settings.
 
 ## License
 
