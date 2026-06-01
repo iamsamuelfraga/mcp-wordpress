@@ -9,7 +9,7 @@ A [Model Context Protocol](https://modelcontextprotocol.io) server that gives Cl
 
 **Status:** v0.1 — early development. Read-only foundation working. Write tools, SEO tools, and the companion plugin land in subsequent releases.
 
-## v0.4 — what works today
+## v0.5 — what works today
 
 ### System
 - `wp_health_check` — verify connectivity, detect REST namespaces, detect MCP Bridge and SEO plugins
@@ -36,6 +36,16 @@ A [Model Context Protocol](https://modelcontextprotocol.io) server that gives Cl
 - `wp_media_upload` — upload from URL or base64; optional title/alt_text/caption/description; max 25 MB
 - `wp_media_set_alt_text` — update alt_text + caption + description for accessibility and SEO
 - `wp_media_delete` — to trash by default; force+confirm for hard delete
+
+### Taxonomies
+- `wp_taxonomies_list_categories` — list with search, parent (hierarchy), hide_empty, ordering
+- `wp_taxonomies_create_category` — create with optional parent
+- `wp_taxonomies_list_tags` — list flat tags with post counts
+- `wp_taxonomies_create_tag` — create a tag
+- `wp_taxonomies_assign_to_post` — replace categories and/or tags on a post
+
+### Search
+- `wp_search_posts` — full-text search via `/wp/v2/search` across posts, pages, CPTs, and terms
 
 ## Architecture
 
