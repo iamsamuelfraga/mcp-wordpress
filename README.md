@@ -7,9 +7,9 @@
 
 A [Model Context Protocol](https://modelcontextprotocol.io) server that gives Claude (or any MCP-compatible LLM) direct access to a self-hosted WordPress site over its REST API.
 
-**Status:** v0.1 — early development. Read-only foundation working. Write tools, SEO tools, and the companion plugin land in subsequent releases.
+**Status:** v1.0.0 release candidate — all 33 tools implemented, 264 tests, full release pipeline ready.
 
-## v0.9 — what works today
+## v1.0 — what works today
 
 ### System
 - `wp_health_check` — verify connectivity, detect REST namespaces, detect MCP Bridge and SEO plugins
@@ -51,6 +51,8 @@ A [Model Context Protocol](https://modelcontextprotocol.io) server that gives Cl
 - `wp_seo_detect_provider` — detect active provider (bridge / yoast / rankmath / null) and its capabilities
 - `wp_seo_get_meta` — read SEO meta for a post via the active provider
 - `wp_seo_set_meta` — write SEO meta (title, description, OG, Twitter, canonical, robots, JSON-LD, focus_keyword) via the active provider
+- `wp_seo_analyze_post` — readability (Flesch-Kincaid ES/EN/PT) + keyword density + headings hierarchy lint + length stats; optional focus_keyword for presence check
+- `wp_seo_suggest_internal_links` — ranked related-post suggestions from a keyword or post_id; title matches weighted 3x over excerpt + recency boost
 
 ### Bulk operations (MODE=full)
 - `wp_bulk_find_replace` — find/replace literal substring across post content. Dry-run by default; apply with confirm token.
