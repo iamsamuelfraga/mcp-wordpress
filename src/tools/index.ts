@@ -10,6 +10,7 @@ import { getSeoTools } from './seo/index.js';
 import { getBulkTools } from './bulk/index.js';
 import { getCommentsTools } from './comments/index.js';
 import { getUsersTools } from './users/index.js';
+import { getDiscoveryTools } from './discovery/index.js';
 
 export function getAllTools(client: WPClient): ToolDefinition[] {
   const allowed = client.config.toolsets;
@@ -25,6 +26,7 @@ export function getAllTools(client: WPClient): ToolDefinition[] {
   if (allowed.has('bulk')) tools.push(...getBulkTools(client));
   if (allowed.has('comments')) tools.push(...getCommentsTools(client));
   if (allowed.has('users')) tools.push(...getUsersTools(client));
+  if (allowed.has('discovery')) tools.push(...getDiscoveryTools(client));
 
   return tools;
 }
