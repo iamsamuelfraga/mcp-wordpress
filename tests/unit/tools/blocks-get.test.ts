@@ -2,7 +2,17 @@ import { describe, it, expect, vi } from 'vitest';
 import { blocksGetTool } from '../../../src/tools/blocks/get.js';
 import type { WPClient } from '../../../src/wp-client.js';
 
-const sample = { id: 1, date: '', modified: '', slug: 'cta', status: 'publish', type: 'wp_block', link: '', title: { rendered: 'CTA', raw: 'CTA' }, content: { rendered: '<!-- wp:button -->', raw: '<!-- wp:button -->', protected: false } };
+const sample = {
+  id: 1,
+  date: '',
+  modified: '',
+  slug: 'cta',
+  status: 'publish',
+  type: 'wp_block',
+  link: '',
+  title: { rendered: 'CTA', raw: 'CTA' },
+  content: { rendered: '<!-- wp:button -->', raw: '<!-- wp:button -->', protected: false },
+};
 
 function mockClient(): WPClient {
   return {

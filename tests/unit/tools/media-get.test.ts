@@ -3,10 +3,21 @@ import { mediaGetTool } from '../../../src/tools/media/get.js';
 import type { WPClient } from '../../../src/wp-client.js';
 
 const sample = {
-  id: 7, date: '', modified: '', slug: 'p', status: 'inherit', type: 'attachment',
-  link: '', title: { rendered: 'P' }, author: 1, alt_text: 'A',
-  caption: { rendered: '' }, description: { rendered: '' },
-  media_type: 'image', mime_type: 'image/jpeg', source_url: 'https://x.com/p.jpg',
+  id: 7,
+  date: '',
+  modified: '',
+  slug: 'p',
+  status: 'inherit',
+  type: 'attachment',
+  link: '',
+  title: { rendered: 'P' },
+  author: 1,
+  alt_text: 'A',
+  caption: { rendered: '' },
+  description: { rendered: '' },
+  media_type: 'image',
+  mime_type: 'image/jpeg',
+  source_url: 'https://x.com/p.jpg',
   media_details: { width: 100, height: 100, filesize: 1000, sizes: {} },
 };
 

@@ -12,7 +12,10 @@ function mockClient(): WPClient {
   } as unknown as WPClient;
 }
 
-interface RequestCall { 0: string; 1: { method: string; query: Record<string, unknown> } }
+interface RequestCall {
+  0: string;
+  1: { method: string; query: Record<string, unknown> };
+}
 
 describe('wp_blocks_delete', () => {
   it('trashes by default', async () => {

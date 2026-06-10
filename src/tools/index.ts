@@ -13,6 +13,7 @@ import { getUsersTools } from './users/index.js';
 import { getDiscoveryTools } from './discovery/index.js';
 import { getCptTools } from './cpt/index.js';
 import { getBlocksTools } from './blocks/index.js';
+import { getBatchTools } from './batch/index.js';
 
 export function getAllTools(client: WPClient): ToolDefinition[] {
   const allowed = client.config.toolsets;
@@ -31,6 +32,7 @@ export function getAllTools(client: WPClient): ToolDefinition[] {
   if (allowed.has('discovery')) tools.push(...getDiscoveryTools(client));
   if (allowed.has('cpt')) tools.push(...getCptTools(client));
   if (allowed.has('blocks')) tools.push(...getBlocksTools(client));
+  if (allowed.has('batch')) tools.push(...getBatchTools(client));
 
   return tools;
 }

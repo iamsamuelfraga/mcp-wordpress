@@ -14,7 +14,10 @@ function mockClient(): WPClient {
   } as unknown as WPClient;
 }
 
-interface RequestCall { 0: string; 1: { method: string; body: Record<string, unknown> } }
+interface RequestCall {
+  0: string;
+  1: { method: string; body: Record<string, unknown> };
+}
 
 describe('wp_update_site_settings', () => {
   it('updates title', async () => {
@@ -30,8 +33,9 @@ describe('wp_update_site_settings', () => {
   it('requires publish tier (site-wide change)', async () => {
     const client = mockClient();
     await updateSiteSettingsTool(client).handler({ title: 'X' });
-    const modeGuard = (client as unknown as { modeGuard: { require: ReturnType<typeof vi.fn> } }).modeGuard;
-    const calls = modeGuard.require.mock.calls.map((c) => c[0]);
+    const modeGuard = (client as unknown as { modeGuard: { require: ReturnType<typeof vi.fn> } })
+      .modeGuard;
+    const calls = (modeGuard.require.mock.calls as Array<[string]>).map((c) => c[0]);
     expect(calls).toContain('publish');
   });
 

@@ -7,5 +7,11 @@ import { blocksUpdateTool } from './update.js';
 import { blocksDeleteTool } from './delete.js';
 
 export function getBlocksTools(client: WPClient): ToolDefinition[] {
-  return [blocksListTool(client), blocksGetTool(client), blocksCreateTool(client), blocksUpdateTool(client), blocksDeleteTool(client)];
+  return [
+    blocksListTool(client),
+    blocksGetTool(client),
+    blocksCreateTool(client),
+    blocksUpdateTool(client),
+    blocksDeleteTool(client),
+  ];
 }

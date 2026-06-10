@@ -2,7 +2,17 @@ import { describe, it, expect, vi } from 'vitest';
 import { pagesGetRevisionTool } from '../../../src/tools/pages/get-revision.js';
 import type { WPClient } from '../../../src/wp-client.js';
 
-const sample = { id: 201, parent: 200, date: '', modified: '', author: 1, slug: '', title: { rendered: 'V1' }, excerpt: { rendered: '' }, content: { rendered: '<p>v1</p>', raw: '<p>v1</p>' } };
+const sample = {
+  id: 201,
+  parent: 200,
+  date: '',
+  modified: '',
+  author: 1,
+  slug: '',
+  title: { rendered: 'V1' },
+  excerpt: { rendered: '' },
+  content: { rendered: '<p>v1</p>', raw: '<p>v1</p>' },
+};
 
 function mockClient(): WPClient {
   return {

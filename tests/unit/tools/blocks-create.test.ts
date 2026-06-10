@@ -2,7 +2,17 @@ import { describe, it, expect, vi } from 'vitest';
 import { blocksCreateTool } from '../../../src/tools/blocks/create.js';
 import type { WPClient } from '../../../src/wp-client.js';
 
-const created = { id: 99, date: '', modified: '', slug: 'new', status: 'publish', type: 'wp_block', link: '', title: { rendered: 'New' }, content: { rendered: '<!-- wp:paragraph -->Hi<!-- /wp:paragraph -->', protected: false } };
+const created = {
+  id: 99,
+  date: '',
+  modified: '',
+  slug: 'new',
+  status: 'publish',
+  type: 'wp_block',
+  link: '',
+  title: { rendered: 'New' },
+  content: { rendered: '<!-- wp:paragraph -->Hi<!-- /wp:paragraph -->', protected: false },
+};
 
 function mockClient(): WPClient {
   return {
@@ -14,12 +24,18 @@ function mockClient(): WPClient {
   } as unknown as WPClient;
 }
 
-interface RequestCall { 0: string; 1: { method: string; body: Record<string, unknown> } }
+interface RequestCall {
+  0: string;
+  1: { method: string; body: Record<string, unknown> };
+}
 
 describe('wp_blocks_create', () => {
   it('creates a reusable block', async () => {
     const client = mockClient();
-    await blocksCreateTool(client).handler({ title: 'New', content: '<!-- wp:paragraph -->Hi<!-- /wp:paragraph -->' });
+    await blocksCreateTool(client).handler({
+      title: 'New',
+      content: '<!-- wp:paragraph -->Hi<!-- /wp:paragraph -->',
+    });
     const req = (client as unknown as { request: ReturnType<typeof vi.fn> }).request;
     const call = req.mock.calls[0] as unknown as RequestCall;
     expect(call[0]).toBe('/wp/v2/blocks');
@@ -29,7 +45,8 @@ describe('wp_blocks_create', () => {
   it('requires write-safe', async () => {
     const client = mockClient();
     await blocksCreateTool(client).handler({ title: 'X', content: 'Y' });
-    const modeGuard = (client as unknown as { modeGuard: { require: ReturnType<typeof vi.fn> } }).modeGuard;
+    const modeGuard = (client as unknown as { modeGuard: { require: ReturnType<typeof vi.fn> } })
+      .modeGuard;
     expect(modeGuard.require).toHaveBeenCalledWith('write-safe');
   });
 

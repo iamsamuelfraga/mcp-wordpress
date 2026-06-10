@@ -6,5 +6,10 @@ import { detectPageBuilderTool } from './detect-page-builder.js';
 import { updateSiteSettingsTool } from './update-site-settings.js';
 
 export function getSystemTools(client: WPClient): ToolDefinition[] {
-  return [healthCheckTool(client), getSiteInfoTool(client), detectPageBuilderTool(client), updateSiteSettingsTool(client)];
+  return [
+    healthCheckTool(client),
+    getSiteInfoTool(client),
+    detectPageBuilderTool(client),
+    updateSiteSettingsTool(client),
+  ];
 }
