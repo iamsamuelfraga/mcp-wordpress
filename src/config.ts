@@ -20,6 +20,8 @@ const VALID_TOOLSETS = [
   'users',
   'discovery',
   'cpt',
+  'blocks',
+  'batch',
 ] as const;
 
 const rawSchema = z.object({

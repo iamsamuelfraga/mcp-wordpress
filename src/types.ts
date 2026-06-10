@@ -31,4 +31,6 @@ export type Toolset =
   | 'comments'
   | 'users'
   | 'discovery'
-  | 'cpt';
+  | 'cpt'
+  | 'blocks'
+  | 'batch';
