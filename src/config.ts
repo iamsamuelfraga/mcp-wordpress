@@ -16,6 +16,10 @@ const VALID_TOOLSETS = [
   'seo',
   'bulk',
   'system',
+  'comments',
+  'users',
+  'discovery',
+  'cpt',
 ] as const;
 
 const rawSchema = z.object({

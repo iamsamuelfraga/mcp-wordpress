@@ -27,4 +27,8 @@ export type Toolset =
   | 'search'
   | 'seo'
   | 'bulk'
-  | 'system';
+  | 'system'
+  | 'comments'
+  | 'users'
+  | 'discovery'
+  | 'cpt';
