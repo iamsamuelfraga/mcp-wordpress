@@ -20,7 +20,8 @@ describe('analyzeReadability', () => {
 
   it('computes a higher FRES for simple text than complex text', () => {
     const simple = 'I like cats. Cats are nice. I have a cat.';
-    const complex = 'Notwithstanding the considerations articulated heretofore regarding the implementation of multifaceted architectural paradigms, the operational consequences remain unequivocally indeterminate.';
+    const complex =
+      'Notwithstanding the considerations articulated heretofore regarding the implementation of multifaceted architectural paradigms, the operational consequences remain unequivocally indeterminate.';
     const rSimple = analyzeReadability(simple, 'en');
     const rComplex = analyzeReadability(complex, 'en');
     expect(rSimple.score).toBeGreaterThan(rComplex.score);

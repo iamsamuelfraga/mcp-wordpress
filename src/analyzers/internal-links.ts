@@ -82,8 +82,10 @@ export function rankInternalLinkCandidates(
     const baseScore = titleMatches * TITLE_WEIGHT + excerptMatches * EXCERPT_WEIGHT;
     const score = baseScore + RECENCY_WEIGHT * recencyBoost(c.date);
     const reasonParts: string[] = [];
-    if (titleMatches > 0) reasonParts.push(`${titleMatches} title match${titleMatches > 1 ? 'es' : ''}`);
-    if (excerptMatches > 0) reasonParts.push(`${excerptMatches} excerpt match${excerptMatches > 1 ? 'es' : ''}`);
+    if (titleMatches > 0)
+      reasonParts.push(`${titleMatches} title match${titleMatches > 1 ? 'es' : ''}`);
+    if (excerptMatches > 0)
+      reasonParts.push(`${excerptMatches} excerpt match${excerptMatches > 1 ? 'es' : ''}`);
     scored.push({
       post_id: c.id,
       title: c.title,

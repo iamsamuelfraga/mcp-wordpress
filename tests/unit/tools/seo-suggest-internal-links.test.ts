@@ -21,11 +21,11 @@ const candidatesFromWP = [
 
 function mockClient(searchResult: unknown = candidatesFromWP, postForKeyword?: unknown): WPClient {
   return {
-    request: vi.fn(async (path: string) => {
+    request: vi.fn((path: string) => {
       if (path.startsWith('/wp/v2/posts/') && !path.includes('?')) {
-        return postForKeyword;
+        return Promise.resolve(postForKeyword);
       }
-      return searchResult;
+      return Promise.resolve(searchResult);
     }),
     logger: { error: vi.fn() },
     modeGuard: { require: vi.fn() },
@@ -58,7 +58,11 @@ describe('wp_seo_suggest_internal_links', () => {
     const post = {
       id: 5,
       title: { rendered: 'Why Cats Love Pesto' },
-      content: { rendered: '<p>Cats love pesto and tomatoes.</p>', raw: '<p>Cats love pesto and tomatoes.</p>', protected: false },
+      content: {
+        rendered: '<p>Cats love pesto and tomatoes.</p>',
+        raw: '<p>Cats love pesto and tomatoes.</p>',
+        protected: false,
+      },
       excerpt: { rendered: 'A surprising fact.' },
       link: 'https://example.com/cats-pesto',
     };
@@ -81,7 +85,10 @@ describe('wp_seo_suggest_internal_links', () => {
       link: 'https://example.com/best-cat-food',
     };
     const client = mockClient(candidatesFromWP, post);
-    const result = await seoSuggestInternalLinksTool(client).handler({ post_id: 1, keyword: 'cat' });
+    const result = await seoSuggestInternalLinksTool(client).handler({
+      post_id: 1,
+      keyword: 'cat',
+    });
     expect(result.ok).toBe(true);
     if (result.ok) {
       const data = result.data as { suggestions: Array<{ post_id: number }> };
@@ -92,7 +99,8 @@ describe('wp_seo_suggest_internal_links', () => {
   it('requires read tier', async () => {
     const client = mockClient();
     await seoSuggestInternalLinksTool(client).handler({ keyword: 'cat' });
-    const modeGuard = (client as unknown as { modeGuard: { require: ReturnType<typeof vi.fn> } }).modeGuard;
+    const modeGuard = (client as unknown as { modeGuard: { require: ReturnType<typeof vi.fn> } })
+      .modeGuard;
     expect(modeGuard.require).toHaveBeenCalledWith('read');
   });
 

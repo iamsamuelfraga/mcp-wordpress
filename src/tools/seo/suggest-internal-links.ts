@@ -48,7 +48,11 @@ export function seoSuggestInternalLinksTool(client: WPClient): ToolDefinition {
           // Take the top non-stopword from the source post's title + content.
           const text = stripHtml(sourcePost.content?.raw ?? sourcePost.content?.rendered ?? '');
           const language = detectLanguage(`${sourcePost.title?.rendered ?? ''} ${text}`);
-          const analysis = analyzeKeywords(`${sourcePost.title?.rendered ?? ''} ${text}`, language, { limit: 1 });
+          const analysis = analyzeKeywords(
+            `${sourcePost.title?.rendered ?? ''} ${text}`,
+            language,
+            { limit: 1 }
+          );
           keyword = analysis.top_keywords[0]?.word;
           if (!keyword || keyword.length === 0) {
             // Fall back to the first significant word from the title.

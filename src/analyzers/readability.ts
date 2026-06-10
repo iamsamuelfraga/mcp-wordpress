@@ -53,7 +53,10 @@ function countSyllablesEN(word: string): number {
 
 function countSyllablesESPT(word: string): number {
   // Spanish/Portuguese: count vowel groups (excluding 'u' after 'q'/'g' before 'e'/'i').
-  const w = word.toLowerCase().replace(/qu([eiéí])/g, 'q$1').replace(/gu([eiéí])/g, 'g$1');
+  const w = word
+    .toLowerCase()
+    .replace(/qu([eiéí])/g, 'q$1')
+    .replace(/gu([eiéí])/g, 'g$1');
   const groups = w.match(/[aeiouáéíóúü]+/gi);
   return Math.max(1, groups ? groups.length : 1);
 }

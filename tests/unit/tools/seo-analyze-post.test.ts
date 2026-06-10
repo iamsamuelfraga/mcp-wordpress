@@ -77,7 +77,8 @@ describe('wp_seo_analyze_post', () => {
   it('requires read tier', async () => {
     const client = mockClient();
     await seoAnalyzePostTool(client).handler({ post_id: 100 });
-    const modeGuard = (client as unknown as { modeGuard: { require: ReturnType<typeof vi.fn> } }).modeGuard;
+    const modeGuard = (client as unknown as { modeGuard: { require: ReturnType<typeof vi.fn> } })
+      .modeGuard;
     expect(modeGuard.require).toHaveBeenCalledWith('read');
   });
 

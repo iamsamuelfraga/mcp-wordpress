@@ -27,12 +27,18 @@ export function analyzeHeadings(html: string): HeadingsResult {
   const h1Count = headings.filter((h) => h.level === 1).length;
 
   if (headings.length === 0) {
-    issues.push({ type: 'no_headings', message: 'The content has no headings at all (no <h1>-<h6>).' });
+    issues.push({
+      type: 'no_headings',
+      message: 'The content has no headings at all (no <h1>-<h6>).',
+    });
     return { headings, total_headings: 0, h1_count: 0, issues };
   }
 
   if (h1Count === 0) {
-    issues.push({ type: 'missing_h1', message: 'No <h1> heading found. Every page should have exactly one <h1>.' });
+    issues.push({
+      type: 'missing_h1',
+      message: 'No <h1> heading found. Every page should have exactly one <h1>.',
+    });
   }
   if (h1Count > 1) {
     issues.push({

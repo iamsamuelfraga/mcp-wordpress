@@ -11,7 +11,9 @@ describe('stripHtml', () => {
   });
 
   it('removes script and style content entirely', () => {
-    expect(stripHtml('<p>Visible</p><script>alert(1)</script><style>p{color:red}</style>')).toBe('Visible');
+    expect(stripHtml('<p>Visible</p><script>alert(1)</script><style>p{color:red}</style>')).toBe(
+      'Visible'
+    );
   });
 
   it('decodes common HTML entities', () => {

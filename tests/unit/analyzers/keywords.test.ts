@@ -44,7 +44,8 @@ describe('analyzeKeywords', () => {
 
   it('returns focus_keyword_stats when focus is provided', () => {
     const text = 'best cat food brand cat food review cat food guide';
-    const html = '<h1>Best Cat Food</h1><p>Cat food is great. We love cat food.</p><h2>Why this matters</h2><p>Many reasons.</p>';
+    const html =
+      '<h1>Best Cat Food</h1><p>Cat food is great. We love cat food.</p><h2>Why this matters</h2><p>Many reasons.</p>';
     const r = analyzeKeywords(text, 'en', { focus_keyword: 'cat food', html });
     expect(r.focus_keyword_stats).toBeDefined();
     expect(r.focus_keyword_stats?.count).toBe(5);
