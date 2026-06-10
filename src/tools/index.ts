@@ -8,6 +8,7 @@ import { getTaxonomiesTools } from './taxonomies/index.js';
 import { getSearchTools } from './search/index.js';
 import { getSeoTools } from './seo/index.js';
 import { getBulkTools } from './bulk/index.js';
+import { getCommentsTools } from './comments/index.js';
 
 export function getAllTools(client: WPClient): ToolDefinition[] {
   const allowed = client.config.toolsets;
@@ -21,6 +22,7 @@ export function getAllTools(client: WPClient): ToolDefinition[] {
   if (allowed.has('search')) tools.push(...getSearchTools(client));
   if (allowed.has('seo')) tools.push(...getSeoTools(client));
   if (allowed.has('bulk')) tools.push(...getBulkTools(client));
+  if (allowed.has('comments')) tools.push(...getCommentsTools(client));
 
   return tools;
 }
