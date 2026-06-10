@@ -8,6 +8,8 @@ import { postsPublishTool } from './publish.js';
 import { postsScheduleTool } from './schedule.js';
 import { postsDeleteTool } from './delete.js';
 import { postsRevisionsTool } from './revisions.js';
+import { postsGetRevisionTool } from './get-revision.js';
+import { postsRestoreRevisionTool } from './restore-revision.js';
 
 export function getPostsTools(client: WPClient): ToolDefinition[] {
   return [
@@ -19,5 +21,7 @@ export function getPostsTools(client: WPClient): ToolDefinition[] {
     postsScheduleTool(client),
     postsDeleteTool(client),
     postsRevisionsTool(client),
+    postsGetRevisionTool(client),
+    postsRestoreRevisionTool(client),
   ];
 }
