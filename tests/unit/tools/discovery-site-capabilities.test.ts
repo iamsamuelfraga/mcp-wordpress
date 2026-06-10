@@ -10,11 +10,11 @@ const taxonomies = {
 
 function mockClient(): WPClient {
   return {
-    request: vi.fn(async (path: string) => {
-      if (path === '/wp/v2/types') return types;
-      if (path === '/wp/v2/taxonomies') return taxonomies;
-      if (path === '/') return { namespaces: ['wp/v2', 'mcp/v1'] };
-      return null;
+    request: vi.fn((path: string) => {
+      if (path === '/wp/v2/types') return Promise.resolve(types);
+      if (path === '/wp/v2/taxonomies') return Promise.resolve(taxonomies);
+      if (path === '/') return Promise.resolve({ namespaces: ['wp/v2', 'mcp/v1'] });
+      return Promise.resolve(null);
     }),
     logger: { error: vi.fn() },
     modeGuard: { require: vi.fn() },
