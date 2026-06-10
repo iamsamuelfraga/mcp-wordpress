@@ -11,6 +11,7 @@ import { getBulkTools } from './bulk/index.js';
 import { getCommentsTools } from './comments/index.js';
 import { getUsersTools } from './users/index.js';
 import { getDiscoveryTools } from './discovery/index.js';
+import { getCptTools } from './cpt/index.js';
 
 export function getAllTools(client: WPClient): ToolDefinition[] {
   const allowed = client.config.toolsets;
@@ -27,6 +28,7 @@ export function getAllTools(client: WPClient): ToolDefinition[] {
   if (allowed.has('comments')) tools.push(...getCommentsTools(client));
   if (allowed.has('users')) tools.push(...getUsersTools(client));
   if (allowed.has('discovery')) tools.push(...getDiscoveryTools(client));
+  if (allowed.has('cpt')) tools.push(...getCptTools(client));
 
   return tools;
 }
