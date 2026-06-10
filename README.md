@@ -7,7 +7,7 @@
 
 A [Model Context Protocol](https://modelcontextprotocol.io) server that gives Claude (or any MCP-compatible LLM) direct access to a self-hosted WordPress site over its REST API.
 
-**Status:** v1.1.0 release candidate — 59 tools, 337 tests, full release pipeline ready.
+**Status:** v1.2.0 release candidate — 73 tools, 373 tests, full release pipeline ready.
 
 ## v1.1 — what works today
 
@@ -93,6 +93,25 @@ Both bulk tools require `MODE=full` (set `MODE=full` env var). The dry-run respo
 ### Taxonomies — completeness (6 new in v1.1)
 - `wp_taxonomies_get_category` / `_update_category` / `_delete_category`
 - `wp_taxonomies_get_tag` / `_update_tag` / `_delete_tag`
+
+### Reusable Blocks (5)
+- `wp_blocks_list` / `_get` / `_create` / `_update` / `_delete` — Gutenberg reusable block CRUD
+
+### Revisions detail + restore (4 — extending posts and pages)
+- `wp_posts_get_revision` — fetch one revision
+- `wp_posts_restore_revision` — rollback a post to an earlier state
+- `wp_pages_get_revisions` — list revisions of a page
+- `wp_pages_get_revision` / `_restore_revision` — same for pages
+
+### Media completeness (2)
+- `wp_media_get` — full media metadata
+- `wp_media_update` — generic partial update of any media field
+
+### System (1 new)
+- `wp_update_site_settings` — write title, tagline, timezone, language, posts_per_page, etc.
+
+### Batch (1)
+- `wp_batch` — execute up to 25 REST requests in one round-trip
 
 ## Architecture
 
