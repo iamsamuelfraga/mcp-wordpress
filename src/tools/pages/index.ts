@@ -5,6 +5,9 @@ import { pagesGetTool } from './get.js';
 import { pagesCreateTool } from './create.js';
 import { pagesUpdateTool } from './update.js';
 import { pagesDeleteTool } from './delete.js';
+import { pagesGetRevisionsTool } from './get-revisions.js';
+import { pagesGetRevisionTool } from './get-revision.js';
+import { pagesRestoreRevisionTool } from './restore-revision.js';
 
 export function getPagesTools(client: WPClient): ToolDefinition[] {
   return [
@@ -13,5 +16,8 @@ export function getPagesTools(client: WPClient): ToolDefinition[] {
     pagesCreateTool(client),
     pagesUpdateTool(client),
     pagesDeleteTool(client),
+    pagesGetRevisionsTool(client),
+    pagesGetRevisionTool(client),
+    pagesRestoreRevisionTool(client),
   ];
 }
