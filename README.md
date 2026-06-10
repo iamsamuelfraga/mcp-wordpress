@@ -7,9 +7,9 @@
 
 A [Model Context Protocol](https://modelcontextprotocol.io) server that gives Claude (or any MCP-compatible LLM) direct access to a self-hosted WordPress site over its REST API.
 
-**Status:** v1.0.0 release candidate — all 33 tools implemented, 264 tests, full release pipeline ready.
+**Status:** v1.1.0 release candidate — 59 tools, 337 tests, full release pipeline ready.
 
-## v1.0 — what works today
+## v1.1 — what works today
 
 ### System
 - `wp_health_check` — verify connectivity, detect REST namespaces, detect MCP Bridge and SEO plugins
@@ -64,6 +64,35 @@ Both bulk tools require `MODE=full` (set `MODE=full` env var). The dry-run respo
 - `wp_health_check` (covered earlier) — REST namespaces + bridge + SEO plugin detection
 - `wp_get_site_info` — title, tagline, URL, language, timezone, sitemap URL, posts-per-page
 - `wp_detect_page_builder` — warn when Elementor/Divi/Beaver/WPBakery is active (their content can't be edited via posts tools)
+
+### Comments (5)
+- `wp_comments_list` — filter by post/author/status/type
+- `wp_comments_get` — single comment with full author details
+- `wp_comments_create` — create or reply (parent)
+- `wp_comments_update` — moderate (approve/spam/trash) or edit
+- `wp_comments_delete` — trash or hard delete
+
+### Users (6)
+- `wp_users_list` — search, filter by role, who=authors
+- `wp_users_get` — single user
+- `wp_users_get_current` — whoami (current Application Password user)
+- `wp_users_create` — new user with role
+- `wp_users_update` — partial update including role changes
+- `wp_users_delete` — permanent delete with content reassignment (MODE=full)
+
+### Discovery (4)
+- `wp_get_post_types` — all registered post types (built-in + custom)
+- `wp_get_taxonomies` — all taxonomies (built-in + custom), optional type filter
+- `wp_get_post_statuses` — available post statuses
+- `wp_get_site_capabilities` — single-call summary of types + taxonomies + namespaces + plugin detection
+
+### Custom Post Types — Generic CRUD (5)
+- `wp_cpt_list` — list any CPT (WooCommerce products, events, custom)
+- `wp_cpt_get`, `wp_cpt_create`, `wp_cpt_update`, `wp_cpt_delete`
+
+### Taxonomies — completeness (6 new in v1.1)
+- `wp_taxonomies_get_category` / `_update_category` / `_delete_category`
+- `wp_taxonomies_get_tag` / `_update_tag` / `_delete_tag`
 
 ## Architecture
 
